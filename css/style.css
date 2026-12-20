@@ -1,0 +1,392 @@
+/* ===== CSS ===== */
+/* Toriyami Portfolio — สไตล์หลักของหน้าบ้าน (อ้างอิง design/home.html) */
+
+/* --- 1. ตัวแปรสี + ขนาด (ธีมสว่าง Soft pink) --- */
+:root {
+  --bg: #FCF3F5;
+  --card: #FFF8FA;
+  --card2: #F7E0E6;
+  --block: #F0CCD6;
+  --line: #E2A9B9;
+  --outline: #C98A9E;
+  --heading: #8E3B5A;   /* หัวข้อ + ปุ่ม */
+  --text: #6B2440;      /* ตัวหนังสือ + พื้น footer */
+
+  --radius-block: 40px;
+  --radius-card: 32px;
+  --radius-inner: 22px;
+  --gap-section: 72px;
+  --tap: 44px;          /* ปุ่มกดได้อย่างน้อย 44px */
+
+  --font: 'Zen Maru Gothic', 'K2D', sans-serif;
+}
+/* 💡 ธีมมืด (Yokai night) จะเพิ่มใน Phase 4 */
+
+/* --- 2. พื้นฐาน --- */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-weight: 300;
+  line-height: 1.5;
+}
+
+a { color: var(--text); }
+a:hover { color: var(--heading); }
+
+img, video { display: block; max-width: 100%; }
+
+h1, h2 {
+  margin: 0;
+  font-family: var(--font);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--heading);
+}
+h2 { font-size: 60px; }
+
+p { margin: 0; }
+
+:focus-visible { outline: 3px solid var(--heading); outline-offset: 3px; }
+
+.page { padding: 40px 24px 0; }
+
+.container {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-section);
+}
+
+.block { background: var(--block); }
+
+.label {
+  font-size: 13px;
+  letter-spacing: 2px;
+  font-weight: 700;
+}
+
+/* ช่องว่างมีป้าย (ใช้จนกว่าจะได้ไฟล์งานจริง) */
+.placeholder {
+  background: var(--card2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  text-align: center;
+}
+
+/* --- 3. ปุ่ม --- */
+.btn-primary {
+  height: 48px;
+  padding: 0 28px;
+  border-radius: 24px;
+  background: var(--heading);
+  color: var(--card);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  font-size: 15px;
+  font-weight: 400;
+}
+.btn-primary:hover { color: var(--card); background: var(--text); }
+
+.btn-ghost {
+  align-self: flex-start;
+  height: 48px;
+  padding: 0 24px;
+  border-radius: 24px;
+  border: 1px solid var(--heading);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  font-size: 15px;
+  font-weight: 400;
+}
+
+.btn-outline,
+.btn-round {
+  height: var(--tap);
+  border-radius: 22px;
+  border: 1px solid var(--outline);
+  background: transparent;
+  color: var(--text);
+  font-family: var(--font);
+  cursor: pointer;
+}
+.btn-outline { padding: 0 16px; font-size: 13px; }
+.btn-round {
+  width: var(--tap);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+}
+
+.link-arrow { font-size: 15px; font-weight: 400; }
+
+/* --- 4. Hero + เมนู --- */
+.hero {
+  border-radius: var(--radius-block);
+  padding: 24px 32px 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.logo-slot {
+  width: 140px;
+  height: var(--tap);
+  background: var(--card2);
+  border-radius: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  text-decoration: none;
+}
+.logo-slot--dark { width: 150px; background: var(--heading); color: var(--card); }
+
+.nav-pill {
+  display: flex;
+  gap: 6px;
+  background: var(--card);
+  border-radius: 999px;
+  padding: 6px;
+}
+.nav-link {
+  min-height: var(--tap);
+  padding: 0 18px;
+  border-radius: 999px;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+}
+.nav-link[aria-current="page"] { background: var(--heading); color: var(--card); }
+
+.nav-actions { display: flex; gap: 8px; }
+.burger { display: none; }
+
+.hero-body { display: flex; gap: 40px; align-items: center; }
+.hero-text {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+.hero-title { font-size: 88px; }
+.hero-lead { font-size: 16px; max-width: 460px; font-weight: 700; }
+.hero-image {
+  flex: 0 0 40%;
+  aspect-ratio: 4 / 5;
+  border-radius: 28px;
+}
+
+/* --- 5. About me (มุมเว้า) --- */
+.about { display: flex; }
+
+.about-left {
+  flex: 0 0 60%;
+  min-width: 0;
+  border-radius: var(--radius-block) 0 var(--radius-block) var(--radius-block);
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.about-intro { font-size: 17px; line-height: 1.7; max-width: 560px; font-weight: 700; }
+
+.about-right-wrap { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; }
+.about-right {
+  border-radius: 0 var(--radius-block) var(--radius-block) 0;
+  padding: 40px 40px 40px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* มุมเว้า: วงกลมโปร่งใสเจาะมุม ทำให้กล่องซ้ายกับขวาดูต่อกัน */
+.inverted-corner {
+  width: 32px;
+  height: 32px;
+  background: radial-gradient(circle at 100% 100%, transparent 31px, var(--block) 32px);
+}
+
+.tools {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.tool {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  background: var(--card);
+  border-radius: 18px;
+  padding: 14px 6px;
+  font-size: 13px;
+  text-align: center;
+}
+.tool-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--card2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 500;
+  color: var(--heading);
+}
+
+/* --- 6. Featured works --- */
+.featured { display: flex; flex-direction: column; gap: 28px; }
+
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.status-text { font-size: 15px; }
+.status-text:empty { display: none; }
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.card {
+  position: relative;
+  background: var(--block);
+  border-radius: var(--radius-card);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  text-decoration: none;
+}
+.card-media {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: var(--radius-inner);
+  object-fit: cover;
+  background: var(--card2);
+}
+.badge-360 {
+  position: absolute;
+  top: 28px;
+  right: 28px;
+  background: var(--card);
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 500;
+}
+.card-info {
+  padding: 0 8px 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 12px;
+}
+.card-text { display: flex; flex-direction: column; gap: 4px; }
+.card-title { font-size: 30px; font-weight: 700; color: var(--heading); line-height: 1.1; }
+.card-meta { font-size: 13px; }
+.card-link { font-size: 14px; font-weight: 400; white-space: nowrap; }
+
+/* --- 7. Footer --- */
+.footer {
+  margin-top: var(--gap-section);
+  margin-inline: -24px;
+  background: var(--text);
+  color: var(--card);
+  padding: 36px 48px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.footer a { color: var(--card); text-decoration: none; font-size: 15px; font-weight: 400; }
+.footer a:hover { text-decoration: underline; }
+.footer .label { font-size: 12px; font-weight: 400; color: var(--line); }
+
+.footer-grid { display: grid; grid-template-columns: 1.6fr 1fr 1fr; gap: 32px; }
+.footer-brand { display: flex; flex-direction: column; gap: 10px; }
+.footer-brand p { font-size: 14px; color: var(--card2); }
+.footer-col { display: flex; flex-direction: column; gap: 8px; }
+
+.socials { display: flex; gap: 8px; }
+.social {
+  width: var(--tap);
+  height: var(--tap);
+  border-radius: 50%;
+  border: 1px solid var(--outline);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.social[hidden] { display: none; }
+
+.footer-bottom {
+  border-top: 1px solid var(--heading);
+  padding-top: 14px;
+  font-size: 13px;
+  color: var(--card2);
+}
+
+/* --- 8. Responsive: iPad (≤1000px) --- */
+@media (max-width: 1000px) {
+  .hero-title { font-size: 60px; }
+  h2 { font-size: 48px; }
+  .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .footer-brand { grid-column: 1 / -1; }
+}
+
+/* --- 9. Responsive: มือถือ (≤760px) --- */
+@media (max-width: 760px) {
+  .hero { padding: 20px 20px 28px; }
+  .hero-title { font-size: 44px; }
+  h2 { font-size: 40px; }
+  .hide-mobile { display: none; }
+
+  /* เมนู: ซ่อนแถบ แสดงปุ่ม ☰ แทน (กดแล้วเมนูลงมาเป็นแถวเต็มความกว้าง) */
+  .burger { display: flex; }
+  .nav-pill { display: none; order: 3; width: 100%; flex-direction: column; border-radius: 24px; }
+  .nav-pill.is-open { display: flex; }
+
+  /* ภาพ hero ขึ้นก่อนตัวหนังสือ */
+  .hero-body { flex-direction: column; align-items: stretch; }
+  .hero-image { order: -1; flex-basis: auto; width: 100%; }
+
+  /* About เรียงเป็นก้อนเดียว */
+  .about { flex-direction: column; }
+  .about-left { border-radius: var(--radius-block) var(--radius-block) 0 0; padding: 32px 24px 24px; }
+  .about-right { border-radius: 0 0 var(--radius-block) var(--radius-block); padding: 0 24px 32px; }
+
+  /* การ์ดงานเรียงทีละใบ */
+  .cards { grid-template-columns: minmax(0, 1fr); }
+
+  .footer { padding: 32px 24px 20px; }
+}
