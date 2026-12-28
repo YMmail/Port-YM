@@ -103,7 +103,7 @@ async function loadFeaturedWorks() {
     const featured = works.filter((work) => work.featured).slice(0, CONFIG.featuredLimit);
 
     if (featured.length === 0) {
-      featuredStatus.textContent = 'No featured works yet.';
+      showPlaceholderCards();   // 💡 ยังไม่มีงาน → โชว์การ์ดตัวอย่างตามดีไซน์ไว้ดู layout
       return;
     }
 
@@ -111,8 +111,48 @@ async function loadFeaturedWorks() {
     featuredStatus.textContent = '';
   } catch (error) {
     console.error('loadFeaturedWorks:', error);
+    // 💡 เปิดในเครื่อง (ไม่มี /api) → โชว์การ์ดตัวอย่างแทน / บนเว็บจริงยังแจ้ง error ตามเดิม
+    if (isLocalPreview()) {
+      showPlaceholderCards();
+      return;
+    }
     featuredStatus.textContent = 'Could not load works. Please try again later.';
   }
+}
+
+// 4.1 การ์ดตัวอย่าง 3 ใบตาม home-design.webp (Name Work 1–3)
+function showPlaceholderCards() {
+  const cards = [1, 2, 3].map((number) => createPlaceholderCard(number));
+  featuredGrid.replaceChildren(...cards);
+  featuredStatus.textContent = '';
+}
+
+function createPlaceholderCard(number) {
+  const card = document.createElement('div');   // 🚨 ไม่ใช่ลิงก์ เพราะยังไม่มีหน้างานจริง
+  card.className = 'card';
+
+  const mediaWrap = document.createElement('div');
+  mediaWrap.className = 'card-media-wrap';
+  mediaWrap.appendChild(createCardMedia({}));
+
+  const title = document.createElement('span');
+  title.className = 'card-title';
+  title.textContent = `Name Work ${number}`;
+
+  const meta = document.createElement('span');
+  meta.className = 'card-meta';
+  meta.textContent = 'Details Work';
+
+  const link = document.createElement('span');
+  link.className = 'card-link';
+  link.textContent = 'View Project →';
+
+  card.append(mediaWrap, title, meta, link);
+  return card;
+}
+
+function isLocalPreview() {
+  return ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
 }
 
 // --- 5. โหลดลิงก์ติดต่อใน footer ---
