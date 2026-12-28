@@ -1,135 +1,148 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-GB">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Toriyami — 3D Artist · Graphic Designer</title>
-  <meta name="description" content="Portfolio of Toriyami (Mail): anime-style 3D characters, props and game assets.">
+  <meta name="description" content="Portfolio of Toriyami (Mail): stylised 3D characters, props and game assets.">
 
-  <!-- ฟอนต์: Zen Maru Gothic (อังกฤษ) + K2D (ไทย) -->
+  <!-- ฟอนต์: Zen Maru Gothic (อังกฤษ, ตัวกลมแทน Arial Rounded ในต้นแบบ) + K2D (ไทย) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@300;400;500;700&family=K2D:wght@300;400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=K2D:wght@400;600&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="/css/style.css">
   <script src="/js/main.js" defer></script>
 </head>
 <body>
-<div class="page">
-  <main class="container">
 
-    <!-- ===== 1. HERO (กล่องใหญ่ + เมนู) ===== -->
-    <section class="hero block" aria-label="Introduction">
-      <nav class="nav" aria-label="Main">
-        <!-- 🚨 โลโก้ลายมือ Toriyami: ยังไม่มีไฟล์ ใช้กล่องมีป้ายแทน -->
-        <a href="/" class="logo-slot" aria-label="Toriyami, home">Toriyami logo</a>
+<!-- ===== 1. HERO (พื้นลายทาง + ขอบล่างซิกแซก) ===== -->
+<header class="hero">
+  <div class="hero-bg" aria-hidden="true"></div>
 
-        <div class="nav-pill" id="navMenu">
-          <a href="/" class="nav-link" aria-current="page">Home</a>
-          <!-- 💡 Works / About ยังชี้ไปที่ section ในหน้านี้ จะเปลี่ยนเป็นหน้าจริงใน Phase 2 / 4 -->
-          <a href="#featured" class="nav-link">Works</a>
-          <a href="#about" class="nav-link">About</a>
-          <a href="#footer" class="nav-link">Contact</a>
-        </div>
+  <div class="container hero-inner">
+    <nav class="nav" aria-label="Main">
+      <a href="/" class="logo" aria-label="Toriyami, home">
+        <img src="/design/svg/logo.svg" alt="Toriyami" width="198" height="126">
+      </a>
 
-        <div class="nav-actions">
-          <button type="button" class="btn-round burger" id="menuButton" aria-label="Open menu" aria-expanded="false" aria-controls="navMenu">☰</button>
-          <!-- 💡 ปุ่ม TH/EN กับธีมมืด: ยังไม่ทำงาน จะทำใน Phase 4 -->
-          <button type="button" class="btn-outline hide-mobile" id="langButton">TH / EN</button>
-          <button type="button" class="btn-round" id="themeButton" aria-label="Switch dark mode">
-            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
-          </button>
-        </div>
-      </nav>
-
-      <div class="hero-body">
-        <div class="hero-text">
-          <h1 class="hero-title">3D ARTIST ·<br>GRAPHIC<br>DESIGNER</h1>
-          <p class="hero-lead">Third-year Applied Computer Science – Multimedia student at King Mongkut's University of Technology Thonburi (KMUTT).</p>
-          <div>
-            <a href="#featured" class="btn-primary">View works</a>
-          </div>
-        </div>
-        <!-- 🚨 ภาพ render ที่ดีที่สุด 1 ภาพ: ยังไม่มีไฟล์ ใช้ช่องมีป้ายแทน -->
-        <div class="hero-image placeholder">Best 3D render</div>
-      </div>
-    </section>
-
-    <!-- ===== 2. ABOUT ME (สองกล่องต่อกันด้วยมุมเว้า) ===== -->
-    <section class="about" id="about" aria-labelledby="aboutTitle">
-      <div class="about-left block">
-        <h2 id="aboutTitle">About me</h2>
-        <p class="about-intro">I'm Toriyami (Mail) — I turn anime-style characters into clean, game-ready 3D. Strongest at rendering and composition.</p>
-        <a href="#about" class="btn-ghost">More about me →</a>
+      <div class="nav-pill sticker">
+        <a href="/" class="nav-link" aria-current="page">Home</a>
+        <!-- 💡 Works / About ยังชี้ไปที่ section ในหน้านี้ จะเปลี่ยนเป็นหน้าจริงทีหลัง -->
+        <a href="#featured" class="nav-link">Works</a>
+        <a href="#about" class="nav-link">About</a>
+        <a href="#footer" class="nav-link">Contact</a>
       </div>
 
-      <div class="about-right-wrap">
-        <div class="about-right block">
-          <p class="label">TOOLS</p>
-          <!-- 🚨 ไอคอนโปรแกรม: ยังไม่มีไฟล์โลโก้ทางการ ใช้กล่องมีป้ายแทน -->
-          <ul class="tools">
-            <li class="tool"><span class="tool-icon">Bl</span><span>Blender</span></li>
-            <li class="tool"><span class="tool-icon">Un</span><span>Unity</span></li>
-            <li class="tool"><span class="tool-icon">Sp</span><span>Substance</span></li>
-            <li class="tool"><span class="tool-icon">Ps</span><span>Photoshop</span></li>
-            <li class="tool"><span class="tool-icon">Ae</span><span>After Effects</span></li>
-            <li class="tool"><span class="tool-icon">+</span><span>[MORE]</span></li>
-          </ul>
-        </div>
-        <!-- มุมเว้า (inverted corner) ใต้กล่องขวา -->
-        <div class="inverted-corner hide-mobile" aria-hidden="true"></div>
-      </div>
-    </section>
+      <!-- 💡 ปุ่ม TH/EN ยังไม่ทำงาน (Phase 4) -->
+      <button type="button" class="lang-btn sticker" id="langButton">TH / EN</button>
+    </nav>
 
-    <!-- ===== 3. FEATURED WORKS (ดึงจาก /api/works) ===== -->
-    <section class="featured" id="featured" aria-labelledby="featuredTitle">
-      <div class="section-head">
-        <h2 id="featuredTitle">Featured works</h2>
-        <a href="#featured" class="link-arrow">View all works →</a>
-      </div>
-      <p class="status-text" id="featuredStatus" role="status">Loading works…</p>
-      <div class="cards" id="featuredGrid"></div>
-    </section>
-
-  </main>
-
-  <!-- ===== 4. FOOTER ===== -->
-  <footer class="footer" id="footer">
-    <div class="footer-grid">
-      <div class="footer-brand">
-        <div class="logo-slot logo-slot--dark">Toriyami logo</div>
-        <p>3D artist · stylised characters and game assets</p>
-        <!-- ลิงก์ติดต่อ: ใส่ href จาก /api/settings ถ้าไม่มีค่า ปุ่มจะถูกซ่อน -->
-        <div class="socials">
-          <a id="instagramLink" class="social" aria-label="Instagram" target="_blank" rel="noopener" hidden>
-            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.6" fill="currentColor"/></svg>
-          </a>
-          <a id="lineLink" class="social" aria-label="Line" target="_blank" rel="noopener" hidden>
-            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 4C7 4 3 7.1 3 11c0 3.4 3 6.2 7.1 6.9l-.6 2.6 3.4-2.5C18 17.7 21 14.7 21 11c0-3.9-4-7-9-7z"/></svg>
-          </a>
-          <a id="emailLink" class="social" aria-label="Email" hidden>
-            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6l8.5 7 8.5-7"/></svg>
-          </a>
-        </div>
+    <div class="hero-body">
+      <div class="hero-text">
+        <h1 class="sticker-title hero-title">3D ARTIST<br>GRAPHIC<br>DESIGNER</h1>
+        <p class="hero-lead">3D character and prop artist<br>with a background in graphic design.</p>
+        <a href="#featured" class="btn-pill">View All Works <span class="arrow" aria-hidden="true">→</span></a>
       </div>
 
-      <nav class="footer-col" aria-label="Works">
-        <span class="label">WORKS</span>
-        <a href="#featured">3D Character</a>
-        <a href="#featured">Props</a>
-        <a href="#featured">Graphic · Game</a>
-        <a href="#featured">All works →</a>
-      </nav>
-
-      <nav class="footer-col" aria-label="Site">
-        <span class="label">SITE</span>
-        <a href="/">Home</a>
-        <a href="#about">About</a>
-        <a href="#footer">Thai / English</a>
-      </nav>
+      <!-- 🚨 ภาพ render / วิดีโอที่ดีที่สุด: ยังไม่มีไฟล์ ใช้ช่องมีป้ายแทน -->
+      <div class="hero-card">
+        <div class="hero-card-inner">Best 3D render</div>
+      </div>
     </div>
-    <div class="footer-bottom">© 2026 Toriyami_YM</div>
-  </footer>
-</div>
+  </div>
+</header>
+
+<main class="lower">
+  <!-- ลายตกแต่งพื้นหลัง (ไฟล์จาก design/svg/deco ใช้ตรงๆ) -->
+  <div class="decos" aria-hidden="true">
+    <img class="deco deco-halftone-2" src="/design/svg/deco/deco-halftone-2.svg" alt="">
+    <img class="deco deco-halftone-1" src="/design/svg/deco/deco-halftone-1.svg" alt="">
+    <img class="deco deco-circle-pink" src="/design/svg/deco/deco-circle-pink.svg" alt="">
+    <img class="deco deco-stripes-left" src="/design/svg/deco/deco-stripes-small.svg" alt="">
+    <img class="deco deco-triangle-right" src="/design/svg/deco/deco-triangle-1.svg" alt="">
+    <img class="deco deco-stripes-right" src="/design/svg/deco/deco-stripes-small.svg" alt="">
+    <img class="deco deco-triangle-mid" src="/design/svg/deco/deco-triangle-2.svg" alt="">
+    <img class="deco deco-circle-wine" src="/design/svg/deco/deco-circle-wine.svg" alt="">
+    <img class="deco deco-triangle-title" src="/design/svg/deco/deco-triangle-3.svg" alt="">
+  </div>
+
+  <!-- ===== 2. ABOUT ME + TOOLS ===== -->
+  <section class="container about-row" id="about" aria-label="About me and tools">
+    <div class="tab-card about-card">
+      <h2 class="tab-label">About Me</h2>
+      <div class="card-box about-box">
+        <p class="about-text">I am a third-year Applied Computer Science – Multimedia student at KMUTT,<br>specialising in 3D character and prop modelling for games.<br>My strengths are rendering and composition,<br>and I enjoy bringing stylised characters to life in 3D.</p>
+        <!-- 💡 หน้า About จริงจะมาใน Phase 4 -->
+        <a href="#about" class="btn-pill">More About Me <span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+    </div>
+
+    <div class="tab-card tools-card">
+      <h2 class="tab-label">Tools</h2>
+      <div class="card-box tools-box">
+        <ul class="tools">
+          <li class="tool"><img src="/design/svg/tools/maya.svg" alt="" width="57" height="57"><span>Autodesk Maya</span></li>
+          <li class="tool"><img src="/design/svg/tools/blender.svg" alt="" width="57" height="57"><span>Blender</span></li>
+          <li class="tool"><img src="/design/svg/tools/zbrush.svg" alt="" width="57" height="57"><span>ZBrush</span></li>
+          <li class="tool"><img src="/design/svg/tools/illustrator.svg" alt="" width="57" height="57"><span>Adobe Illustrator</span></li>
+          <li class="tool"><img src="/design/svg/tools/premiere-pro.svg" alt="" width="57" height="57"><span>Adobe Premiere Pro</span></li>
+          <li class="tool"><img src="/design/svg/tools/after-effects.svg" alt="" width="57" height="57"><span>Adobe After Effects</span></li>
+          <li class="tool"><img src="/design/svg/tools/unity.svg" alt="" width="57" height="57"><span>Unity</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 3. FEATURED WORKS (ดึงจาก /api/works) ===== -->
+  <section class="container featured" id="featured" aria-labelledby="featuredTitle">
+    <h2 class="sticker-title featured-title" id="featuredTitle">Featured Works</h2>
+    <p class="status-text" id="featuredStatus" role="status">Loading works…</p>
+    <div class="cards" id="featuredGrid"></div>
+  </section>
+</main>
+
+<!-- ===== 4. FOOTER ===== -->
+<footer class="footer" id="footer">
+  <img class="deco deco-checker-left" src="/design/svg/deco/deco-checker.svg" alt="" aria-hidden="true">
+  <img class="deco deco-checker-right" src="/design/svg/deco/deco-checker.svg" alt="" aria-hidden="true">
+  <img class="deco deco-star" src="/design/svg/deco/deco-star.svg" alt="" aria-hidden="true">
+
+  <div class="container footer-inner">
+    <div class="footer-top">
+      <div class="footer-contact">
+        <h2 class="footer-heading">Contact</h2>
+        <!-- ลิงก์ติดต่อ: ใส่ href จาก /api/settings (ยังไม่มีค่า = ไอคอนแสดงแต่กดไม่ได้) -->
+        <div class="socials">
+          <a id="lineLink" class="social" aria-label="LINE" target="_blank" rel="noopener">
+            <img src="/design/svg/icons/line.svg" alt="" width="44" height="44">
+          </a>
+          <a id="emailLink" class="social" aria-label="Email">
+            <img src="/design/svg/icons/email.svg" alt="" width="44" height="44">
+          </a>
+          <a id="instagramLink" class="social" aria-label="Instagram" target="_blank" rel="noopener">
+            <img src="/design/svg/icons/instagram.svg" alt="" width="44" height="44">
+          </a>
+        </div>
+      </div>
+
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="/">Home</a>
+        <span aria-hidden="true">·</span>
+        <a href="#featured">Works</a>
+        <span aria-hidden="true">·</span>
+        <a href="#about">About Me</a>
+      </nav>
+
+      <p class="footer-thanks">Thanks for visiting!</p>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 Toriyami_YM</span>
+      <span>All artwork on this site is my own. Please do not use without permission.</span>
+    </div>
+  </div>
+</footer>
+
 </body>
 </html>

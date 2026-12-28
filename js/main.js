@@ -12,56 +12,36 @@ const CONFIG = {
     '3d-character': '3D Character',
     'props': 'Props',
     'graphic': 'Graphic',
-    'game': 'Game asset',
+    'game': 'Game Asset',
   },
 };
 
 // --- 2. DOM refs ---
-const menuButton = document.getElementById('menuButton');
-const navMenu = document.getElementById('navMenu');
 const featuredGrid = document.getElementById('featuredGrid');
 const featuredStatus = document.getElementById('featuredStatus');
-const instagramLink = document.getElementById('instagramLink');
 const lineLink = document.getElementById('lineLink');
 const emailLink = document.getElementById('emailLink');
+const instagramLink = document.getElementById('instagramLink');
 
-// --- 3. เมนูมือถือ (ปุ่ม ☰) ---
-function toggleMobileMenu() {
-  const isOpen = navMenu.classList.toggle('is-open');
-  menuButton.setAttribute('aria-expanded', String(isOpen));
-  menuButton.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
-}
-
-// กดลิงก์ในเมนูแล้วปิดเมนู
-function closeMobileMenu() {
-  navMenu.classList.remove('is-open');
-  menuButton.setAttribute('aria-expanded', 'false');
-  menuButton.setAttribute('aria-label', 'Open menu');
-}
-
-// --- 4. สร้างการ์ดงาน 1 ใบ ---
+// --- 3. สร้างการ์ดงาน 1 ใบ ---
 // 💡 ใช้ textContent ทั้งหมด ไม่ใช้ innerHTML กับข้อมูลจากฐานข้อมูล
 function createWorkCard(work) {
   const card = document.createElement('a');
   card.className = 'card';
   card.href = `/work/${encodeURIComponent(work.slug)}`; // 💡 หน้า Project detail จะมาใน Phase 2
 
-  card.appendChild(createCardMedia(work));
-
-  // ป้าย 360° แสดงเฉพาะงานที่มีวิดีโอ turntable
+  // 3.1 ภาพ + ป้าย 360° (เฉพาะงานที่มีวิดีโอ turntable)
+  const mediaWrap = document.createElement('div');
+  mediaWrap.className = 'card-media-wrap';
+  mediaWrap.appendChild(createCardMedia(work));
   if (work.turntable_url) {
     const badge = document.createElement('span');
     badge.className = 'badge-360';
     badge.textContent = '360°';
-    card.appendChild(badge);
+    mediaWrap.appendChild(badge);
   }
 
-  const info = document.createElement('div');
-  info.className = 'card-info';
-
-  const text = document.createElement('div');
-  text.className = 'card-text';
-
+  // 3.2 ชื่องาน / หมวด · ปี / ลิงก์
   const title = document.createElement('span');
   title.className = 'card-title';
   title.textContent = work.title_en || '[TITLE]';
@@ -71,14 +51,11 @@ function createWorkCard(work) {
   const category = CONFIG.categoryLabels[work.category] || work.category || '';
   meta.textContent = `${category} · ${work.year || '[YEAR]'}`;
 
-  text.append(title, meta);
-
   const link = document.createElement('span');
   link.className = 'card-link';
-  link.textContent = 'View project →';
+  link.textContent = 'View Project →';
 
-  info.append(text, link);
-  card.appendChild(info);
+  card.append(mediaWrap, title, meta, link);
   return card;
 }
 
@@ -105,8 +82,8 @@ function createCardMedia(work) {
     img.src = work.cover_url;
     img.alt = work.title_en || '';
     img.loading = 'lazy';
-    img.width = 600;   // กันหน้ากระตุกตอนภาพโหลด (การ์ดเป็นสี่เหลี่ยมจัตุรัส)
-    img.height = 600;
+    img.width = 386;   // กันหน้ากระตุกตอนภาพโหลด (สัดส่วนตามต้นแบบ 386 × 327)
+    img.height = 327;
     return img;
   }
 
@@ -116,7 +93,7 @@ function createCardMedia(work) {
   return placeholder;
 }
 
-// --- 5. โหลดงาน Featured ---
+// --- 4. โหลดงาน Featured ---
 async function loadFeaturedWorks() {
   try {
     const response = await fetch(CONFIG.worksApi);
@@ -138,27 +115,25 @@ async function loadFeaturedWorks() {
   }
 }
 
-// --- 6. โหลดลิงก์ติดต่อใน footer ---
+// --- 5. โหลดลิงก์ติดต่อใน footer ---
+// 💡 ไอคอนแสดงเสมอตามดีไซน์ ถ้ายังไม่มีค่าใน settings จะกดไม่ได้ (ไม่มี href)
 async function loadContactLinks() {
   try {
     const response = await fetch(CONFIG.settingsApi);
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const settings = await response.json();
 
-    setContactLink(instagramLink, toSafeUrl(settings.instagram));
     setContactLink(lineLink, toSafeUrl(settings.line));
     setContactLink(emailLink, settings.email ? `mailto:${settings.email}` : '');
+    setContactLink(instagramLink, toSafeUrl(settings.instagram));
   } catch (error) {
-    // ถ้าโหลดไม่ได้ ปุ่มติดต่อจะซ่อนอยู่เหมือนเดิม
     console.error('loadContactLinks:', error);
   }
 }
 
-// ใส่ href แล้วแสดงปุ่ม (ไม่มีค่า = ซ่อนไว้)
+// ใส่ href ให้ปุ่ม (ไม่มีค่า = ปล่อยไว้แบบกดไม่ได้)
 function setContactLink(linkElement, href) {
-  if (!href) return;
-  linkElement.href = href;
-  linkElement.hidden = false;
+  if (href) linkElement.href = href;
 }
 
 // รับเฉพาะลิงก์ http/https กันค่าแปลกๆ อย่าง javascript:
@@ -172,11 +147,6 @@ function toSafeUrl(value) {
   }
 }
 
-// --- 7. เริ่มทำงาน ---
-menuButton.addEventListener('click', toggleMobileMenu);
-navMenu.addEventListener('click', (event) => {
-  if (event.target.closest('a')) closeMobileMenu();
-});
-
+// --- 6. เริ่มทำงาน ---
 loadFeaturedWorks();
 loadContactLinks();
