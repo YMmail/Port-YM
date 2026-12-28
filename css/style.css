@@ -17,7 +17,6 @@
   --cream: #FFF8FA;       /* พื้นปุ่มขาว + ตัวหนังสือบนป้าย */
   --white: #FFFFFF;
   --hero-shadow: rgba(90, 28, 54, 0.4); /* แถบซิกแซกใต้ hero */
-  --page-bg: url('/design/svg/background/hero-background.svg'); /* ภาพพื้นหลังหน้า Home */
 
   /* ขนาด */
   --gutter: 80px;               /* 🚨 ระยะขอบซ้าย-ขวา ใช้ค่าเดียวกันทุกส่วน */
@@ -47,15 +46,6 @@ a { color: inherit; }
 img { display: block; max-width: 100%; }
 h1, h2, p { margin: 0; }
 
-/* พื้นหลังทั้งหน้า: ภาพ BG ตรึงกับจอ (ใช้ชั้น fixed เพื่อให้ทำงานบน iPhone / iPad ด้วย) */
-body::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  background: var(--bg) var(--page-bg) center / cover no-repeat;
-  pointer-events: none;
-}
 :focus-visible { outline: 3px solid var(--pink-hot); outline-offset: 4px; }
 
 .container {
@@ -115,7 +105,8 @@ body::before {
   min-height: 811px;
 }
 
-/* ขอบล่างซิกแซก (จุดตามต้นแบบ: ความกว้าง %, ความสูงนับขึ้นจากขอบล่าง) */
+/* ขอบล่างซิกแซก: จุดตาม BG Top.svg (1440 × 811)
+   ความกว้างเป็น % ความสูงนับขึ้นจากขอบล่าง */
 .hero::before,
 .hero-bg {
   content: '';
@@ -123,8 +114,9 @@ body::before {
   inset: 0;
   clip-path: polygon(
     0 0, 100% 0,
-    100% calc(100% - 83px), 87.85% calc(100% - 29px), 70.7% calc(100% - 91px),
-    51% calc(100% - 19px), 27.5% calc(100% - 91px), 0 calc(100% - 85px)
+    100% calc(100% - 87px), 87.74% calc(100% - 29px), 70.68% calc(100% - 92px),
+    50.62% calc(100% - 43px), 27.56% calc(100% - 86px), 14.24% calc(100% - 35px),
+    0 calc(100% - 86px)
   );
 }
 
@@ -135,10 +127,9 @@ body::before {
   background: var(--hero-shadow);
 }
 
-/* พื้น hero = ภาพ BG เดียวกับพื้นหน้าเว็บ (ตรึงกับจอ ให้ต่อเนื่องกับส่วนล่าง)
-   💡 มือถือบางรุ่นไม่รองรับ fixed จะแสดงภาพเต็มกรอบ hero แทน */
+/* พื้นชมพู + ลายทางเฉียงสีขาว (รูปทรงตาม BG Top.svg) */
 .hero-bg {
-  background: var(--pink-hero) var(--page-bg) center / cover no-repeat fixed;
+  background: var(--pink-hero) url('/design/svg/deco/deco-stripes-large.svg') top center / cover no-repeat;
 }
 
 .hero-inner { height: 100%; padding-top: 50px; }
@@ -388,7 +379,7 @@ body::before {
   color: var(--white);
 }
 .deco-checker-left  { left: 0;  bottom: 0; width: 190px; }
-.deco-checker-right { right: 0; bottom: 0; width: 190px; transform: scaleX(-1); }
+.deco-checker-right { right: 0; top: 0; width: 190px; transform: rotate(180deg); }   /* มุมขวาบน ตาม mockup */
 .deco-star          { right: 87px; bottom: -14px; width: 90px; }
 
 /* 💡 เนื้อหา footer เว้นขอบซ้าย-ขวาเท่ากัน 200px เพื่อหลบลายตารางหมากรุก (190px) */
