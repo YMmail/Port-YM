@@ -1,7 +1,7 @@
 /* ===== CSS ===== */
 /* Toriyami Portfolio — หน้า Home สไตล์สติกเกอร์
    ต้นแบบ: design/home-sticker.webp + design/home-ref.svg (artboard 1440 × 2200)
-   💡 ตอนนี้ทำเฉพาะจอคอม (1440) — มือถือ / iPad จะทำทีหลัง */
+   💡 ออกแบบที่จอคอม 1440 ก่อน แล้วปรับลงสำหรับ iPad / มือถือในข้อ 9 */
 
 /* --- 1. ตัวแปรสี + ขนาด --- */
 :root {
@@ -34,7 +34,6 @@
 
 body {
   margin: 0;
-  min-width: 1200px;           /* 💡 ชั่วคราว: ยังไม่ทำมือถือ */
   background: var(--bg);
   color: var(--wine);
   font-family: var(--font);
@@ -71,9 +70,9 @@ h1, h2, p { margin: 0; }
   font-weight: 900;
   line-height: 1.05;
   color: var(--wine);
-  -webkit-text-stroke: 26px var(--white);
+  -webkit-text-stroke: var(--title-stroke, 26px) var(--white);
   paint-order: stroke fill;           /* วาดขอบก่อน ตัวหนังสือจึงไม่ถูกขอบทับ */
-  filter: drop-shadow(14px 14px 0 var(--pink-hot));
+  filter: drop-shadow(var(--title-drop, 14px) var(--title-drop, 14px) 0 var(--pink-hot));
 }
 
 /* ปุ่มยาวสีไวน์ เงาชมพู */
@@ -102,10 +101,10 @@ h1, h2, p { margin: 0; }
 .hero {
   position: relative;
   z-index: 2;
-  height: 811px;
+  min-height: 811px;
 }
 
-/* ขอบล่างซิกแซก (จุดตามต้นแบบ: ความกว้าง %, ความสูง px) */
+/* ขอบล่างซิกแซก (จุดตามต้นแบบ: ความกว้าง %, ความสูงนับขึ้นจากขอบล่าง) */
 .hero::before,
 .hero-bg {
   content: '';
@@ -113,8 +112,8 @@ h1, h2, p { margin: 0; }
   inset: 0;
   clip-path: polygon(
     0 0, 100% 0,
-    100% 728px, 87.85% 782px, 70.7% 720px,
-    51% 792px, 27.5% 720px, 0 726px
+    100% calc(100% - 83px), 87.85% calc(100% - 29px), 70.7% calc(100% - 91px),
+    51% calc(100% - 19px), 27.5% calc(100% - 91px), 0 calc(100% - 85px)
   );
 }
 
@@ -418,4 +417,120 @@ h1, h2, p { margin: 0; }
   padding-top: 12px;
   border-top: 1px solid rgba(255, 255, 255, 0.6);
   font-size: 14px;
+}
+
+/* --- 9. ปรับตามขนาดจอ --- */
+
+/* 9.1 จอคอมเล็กกว่า 1440: ให้ข้อความ About ตัดบรรทัดเอง */
+@media (max-width: 1439px) {
+  .about-row { gap: 60px; }
+  .about-card { flex: 1 1 auto; min-width: 0; max-width: 840px; }
+  .tools-card { flex: 0 0 363px; }
+  .about-text br { display: none; }
+  .card-box { height: auto; min-height: 376px; }
+  .about-box .btn-pill { margin-top: 32px; }
+  .tools-box { padding-bottom: 32px; }
+}
+
+/* 9.2 จอคอมเล็ก / iPad แนวนอน (≤ 1279px) */
+@media (max-width: 1279px) {
+  :root { --gutter: 40px; }
+  .hero-title { font-size: 68px; --title-stroke: 22px; --title-drop: 12px; }
+  .hero-card { width: 46%; height: auto; aspect-ratio: 600 / 392; margin-right: 0; }
+  .lang-btn { margin-right: 0; }
+  .featured-title { font-size: 64px; --title-stroke: 22px; --title-drop: 12px; margin-left: 0; }
+  .cards { gap: 32px; }
+  .deco-triangle-mid { display: none; }
+
+  /* footer: จัดกลาง หลบลายตารางหมากรุกที่มุมล่าง */
+  .deco-checker-left,
+  .deco-checker-right { width: 110px; }
+  .deco-star { right: 40px; width: 60px; }
+  .footer-inner { padding: 36px var(--gutter) 130px; }
+  .footer-top { flex-direction: column; text-align: center; }
+  .socials { justify-content: center; }
+  .footer-nav { margin: 20px 0 0; }
+  .footer-thanks { margin: 20px 0 0; padding: 0; border-left: 0; font-size: 30px; }
+  .footer-bottom { flex-direction: column; align-items: center; gap: 6px; text-align: center; }
+}
+
+/* 9.3 iPad แนวตั้ง (≤ 900px): เรียงเป็นแนวตั้ง */
+@media (max-width: 900px) {
+  /* เมนู: แถวบน = โลโก้ + TH/EN, แถวล่าง = เมนูเต็มความกว้าง */
+  .nav { grid-template-columns: 1fr auto; row-gap: 16px; }
+  .logo img { width: 150px; }
+  .lang-btn { grid-column: 2; grid-row: 1; height: var(--tap); margin-top: 0; }
+  .nav-pill { grid-column: 1 / -1; margin-top: 0; justify-content: space-between; }
+  .nav-link { min-height: var(--tap); }
+
+  .hero { min-height: 0; }  .hero-inner { padding-bottom: 160px; }
+  .hero-body { flex-direction: column; align-items: stretch; margin-top: 24px; }
+  .hero-text { padding-left: 0; }
+  .hero-card { width: min(600px, 100%); align-self: center; margin-top: 64px; }
+
+  .lower { padding-top: 80px; }
+  .about-row { flex-direction: column; align-items: stretch; gap: 110px; }
+  .about-card,
+  .tools-card { flex: none; width: auto; max-width: none; }
+  .about-card .tab-label { left: -16px; }
+  .tools-card .tab-label { left: -16px; }
+  .tools-box { padding: 56px 24px 32px; }
+  .tools { grid-template-columns: repeat(4, 1fr); }
+  .tool,
+  .tool:nth-child(n + 4) { grid-column: span 1; }
+
+  .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+}
+
+/* 9.4 มือถือ (≤ 767px) */
+@media (max-width: 767px) {
+  :root { --gutter: 16px; --shadow-box: 6px 6px 0 var(--wine-line); }
+
+  .hero-inner { padding-top: 20px; padding-bottom: 140px; }
+  .logo img { width: 120px; }
+  .lang-btn { padding: 0 16px; font-size: 16px; }
+  .nav-pill { padding: 4px; box-shadow: 5px 5px 0 var(--wine-line); }
+  .nav-link { padding: 0 12px; font-size: 16px; }
+
+  .hero-title { font-size: 46px; --title-stroke: 14px; --title-drop: 7px; }
+  .hero-lead { margin: 28px 0 28px 4px; font-size: 17px; }
+  .hero-text .btn-pill { margin-left: 4px; }
+  .btn-pill { height: 56px; padding: 0 24px; font-size: 18px; }
+  .hero-card { margin-top: 48px; transform: rotate(3deg); border-radius: 30px; box-shadow: 8px 14px 0 var(--wine); }
+  .hero-card-inner { inset: 16px; border-width: 4px; border-radius: 22px; }
+
+  .lower { padding-top: 64px; }
+  .about-row { gap: 80px; }
+  .tab-label { height: 64px; font-size: 32px; border-radius: 12px; box-shadow: 4px 4px 0 var(--pink-hot); }
+  .about-card .tab-label { top: -40px; left: -6px; width: 200px; }
+  .tools-card .tab-label { top: -40px; left: -6px; width: 150px; }
+  .card-box { min-height: 0; border-radius: 30px; }
+  .about-box { padding: 48px 20px 28px; }
+  .about-text { font-size: 17px; }
+  .about-box .btn-pill { margin: 24px 0 0 4px; }
+  .tools-box { padding: 44px 12px 24px; }
+  .tools { grid-template-columns: repeat(3, 1fr); row-gap: 18px; column-gap: 8px; }
+
+  .featured { margin-top: 64px; }
+  .featured-title { font-size: 44px; --title-stroke: 14px; --title-drop: 7px; }
+  .cards { grid-template-columns: 1fr; gap: 28px; margin-top: 32px; }
+  .card { padding: 18px 16px 16px; border-radius: 24px; }
+  .card-title { margin-top: 20px; font-size: 19px; }
+  .card-meta, .card-link { font-size: 16px; }
+
+  /* ลายตกแต่ง: ย่อ + ซ่อนชิ้นที่บังเนื้อหา */
+  .deco-circle-pink { width: 140px; left: -60px; }
+  .deco-stripes-left { width: 90px; left: -30px; }
+  .deco-triangle-right { width: 120px; }
+  .deco-stripes-right,
+  .deco-circle-wine,
+  .deco-triangle-title { display: none; }
+
+  .deco-checker-left,
+  .deco-checker-right { width: 80px; }
+  .deco-star { right: 24px; width: 44px; }
+  .footer-inner { padding-bottom: 100px; }
+  .footer-nav { font-size: 18px; }
+  .footer-thanks { font-size: 26px; }
 }
