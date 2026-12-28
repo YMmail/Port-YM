@@ -242,6 +242,15 @@ h1, h2, p { margin: 0; }
 .deco-dots-1          { top: -221px; left: -240px; width: 806px; }
 /* 💡 ลายจุดหย่อม 2 ตรง artboard: x 751.58, y 1255.52 → ลบ Hero 811 + 100 */
 .deco-dots-2          { top: 544px; left: max(752px, calc(528px + (100vw - 1440px) / 2)); width: 912px; max-width: none; }   /* จอ 1440 = x 752 ตาม artboard / จอกว้างกว่า ขอบขวาเลื่อนไปชิดขอบจอ */
+/* 💡 ลายจุดหย่อม 3 ขอบล่างชิด footer กว้างเต็มจอ วางลายซ้ำแนวนอนขนาดเท่าไฟล์จริง (ไม่ขยาย) */
+.deco-dots-3 {
+  bottom: 0;
+  left: 50%;
+  width: max(100%, 100vw);
+  height: 213px;
+  transform: translateX(-50%);
+  background: url('/design/svg/deco/deco-dots-3.svg') 5.42px bottom / 44.57px 213px repeat-x;
+}
 .deco-circle-pink     { top: 100px; left: -82px; width: 224px; }
 .deco-stripes-left    { top: -10px; left: -110px; width: 200px; }   /* ลายทางวงกลม ขอบบนมุดใต้ขอบซิกแซกของ Hero */
 .deco-triangle-right  { top: 155px; right: 0;    width: 223px; }
