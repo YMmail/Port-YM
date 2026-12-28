@@ -241,7 +241,7 @@ h1, h2, p { margin: 0; }
 .deco-halftone-2      { top: 80px;  left: 0;     width: 100%; opacity: 0.18; }
 .deco-halftone-1      { top: 30px;  left: 0;     width: 912px; opacity: 0.35; }
 .deco-circle-pink     { top: 100px; left: -82px; width: 224px; }
-.deco-stripes-left    { top: 110px; left: -40px; width: 149px; }
+.deco-stripes-left    { top: 40px;  left: -110px; width: 200px; }   /* ลายทางวงกลม ซ้อนมุมซ้ายบนของวงกลมชมพู */
 .deco-triangle-right  { top: 155px; right: 0;    width: 223px; }
 .deco-stripes-right   { top: 257px; right: 0;    width: 149px; }
 .deco-triangle-mid    { top: 411px; left: 740px; width: 223px; }
@@ -532,7 +532,7 @@ h1, h2, p { margin: 0; }
 
   /* ลายตกแต่ง: ย่อ + ซ่อนชิ้นที่บังเนื้อหา */
   .deco-circle-pink { width: 140px; left: -60px; }
-  .deco-stripes-left { width: 90px; left: -30px; }
+  .deco-stripes-left { width: 120px; left: -70px; top: 60px; }
   .deco-triangle-right { width: 120px; }
   .deco-stripes-right,
   .deco-circle-wine,
