@@ -239,7 +239,7 @@ h1, h2, p { margin: 0; }
 }
 /* 💡 ตำแหน่งคิดจากต้นแบบ 1440px (top นับจากขอบบนของ .decos = 100px เหนือส่วนล่าง) */
 /* 💡 ลายจุดหย่อม 1 วงกลมเต็ม (806 × 806) ความสูงตรง artboard (y 490 → ลบ Hero 811 + 100) ขอบซ้ายชิดจอให้เห็นครบวง */
-.deco-dots-1          { top: -221px; left: calc(-240px - max(0px, (100vw - 1440px) / 2)); width: 806px; max-width: none; }   /* นับจากขอบซ้ายของจอ ไม่ใช่กรอบ 1440 จอกว้างจะได้ชิดขอบ */
+.deco-dots-1          { top: -221px; left: -240px; width: 806px; }
 /* 💡 ลายจุดหย่อม 2 ตรง artboard: x 751.58, y 1255.52 → ลบ Hero 811 + 100 */
 .deco-dots-2          { top: 544px; left: 752px; width: 912px; max-width: none; }
 .deco-circle-pink     { top: 100px; left: -82px; width: 224px; }
