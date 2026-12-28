@@ -239,7 +239,7 @@ h1, h2, p { margin: 0; }
 }
 /* 💡 ตำแหน่งคิดจากต้นแบบ 1440px (top นับจากขอบบนของ .decos = 100px เหนือส่วนล่าง) */
 /* 💡 ลายจุดหย่อม 1 วงกลมเต็ม (806 × 806) ความสูงตรง artboard (y 490 → ลบ Hero 811 + 100) ขอบซ้ายชิดจอให้เห็นครบวง */
-.deco-dots-1          { top: -221px; left: -120px; width: 806px; }
+.deco-dots-1          { top: -221px; left: -240px; width: 806px; }
 .deco-circle-pink     { top: 100px; left: -82px; width: 224px; }
 .deco-stripes-left    { top: -10px; left: -110px; width: 200px; }   /* ลายทางวงกลม ขอบบนมุดใต้ขอบซิกแซกของ Hero */
 .deco-triangle-right  { top: 155px; right: 0;    width: 223px; }
