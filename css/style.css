@@ -222,13 +222,19 @@ h1, h2, p { margin: 0; }
 .lower {
   position: relative;
   z-index: 1;
+  overflow-x: clip;               /* ตัดลายตกแต่งที่ล้นขอบจอ */
   padding: 98px 0 41px;
 }
 
+/* 💡 ชั้นลายตกแต่งกว้างไม่เกิน 1440 และอยู่กลางจอ
+   จอกว้างกว่านี้ (เช่น 1920) ลายจะยังเกาะกล่อง About / Tools ตรงตาม mockup */
 .decos {
   position: absolute;
-  inset: -100px 0 0;
-  overflow: hidden;
+  top: -100px;
+  bottom: 0;
+  left: max(0px, calc((100% - 1440px) / 2));
+  right: max(0px, calc((100% - 1440px) / 2));
+
   pointer-events: none;
 }
 /* 💡 ตำแหน่งคิดจากต้นแบบ 1440px (top นับจากขอบบนของ .decos = 100px เหนือส่วนล่าง) */
@@ -384,7 +390,7 @@ h1, h2, p { margin: 0; }
 .deco-star          { right: 87px; bottom: -14px; width: 90px; }
 
 /* 💡 เนื้อหา footer เว้นขอบซ้าย-ขวาเท่ากัน 200px เพื่อหลบลายตารางหมากรุก (190px) */
-.footer-inner { padding: 34px 200px 18px; max-width: none; }
+.footer-inner { padding: 34px 200px 18px; max-width: 1440px; }   /* จอกว้างกว่า 1440 เนื้อหาอยู่กลาง */
 
 .footer-top { display: flex; align-items: center; }
 .footer-heading { font-size: 24px; font-weight: 700; line-height: 1.2; }
