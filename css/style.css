@@ -535,6 +535,8 @@ h1, h2, p { margin: 0; }
   .deco-circle-pink { width: 140px; left: -60px; }
   .deco-stripes-left { width: 120px; left: -70px; top: 40px; }
   .deco-triangle-right { width: 120px; }
+  /* 💡 ลายจุดขนาดเท่าไฟล์จริง ไม่ขยายตามความสูงจอ (จุดเลยไม่ใหญ่เกิน) */
+  .deco-halftone-2 { object-fit: none; }
   .deco-stripes-right,
   .deco-circle-wine,
   .deco-triangle-title { display: none; }
