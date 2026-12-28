@@ -238,7 +238,7 @@ h1, h2, p { margin: 0; }
   pointer-events: none;
 }
 /* 💡 ตำแหน่งคิดจากต้นแบบ 1440px (top นับจากขอบบนของ .decos = 100px เหนือส่วนล่าง) */
-.deco-halftone-2      { top: 80px;  left: 0;     width: 100%; opacity: 0.18; }
+.deco-halftone-2      { top: 80px;  left: 50%;   width: max(100%, 100vw); max-width: none; transform: translateX(-50%); opacity: 0.18; }   /* ลายจุดกว้างเต็มจอ ไม่หยุดที่กรอบ 1440 */
 .deco-halftone-1      { top: 30px;  left: 0;     width: 912px; opacity: 0.35; }
 .deco-circle-pink     { top: 100px; left: -82px; width: 224px; }
 .deco-stripes-left    { top: -10px; left: -110px; width: 200px; }   /* ลายทางวงกลม ขอบบนมุดใต้ขอบซิกแซกของ Hero */
@@ -387,7 +387,7 @@ h1, h2, p { margin: 0; }
 }
 .deco-checker-left  { left: 0;  bottom: 0; width: 190px; }
 .deco-checker-right { right: 0; top: 0; width: 190px; transform: rotate(180deg); }   /* มุมขวาบน ตาม mockup */
-.deco-star          { right: 87px; bottom: -14px; width: 90px; }
+.deco-star          { right: 140px; bottom: 20px; width: 90px; }   /* เลื่อนซ้าย + ขึ้น ไม่ให้โดนขอบล่างตัด */
 
 /* 💡 เนื้อหา footer เว้นขอบซ้าย-ขวาเท่ากัน 200px เพื่อหลบลายตารางหมากรุก (190px) */
 .footer-inner { padding: 34px 200px 18px; max-width: 1440px; }   /* จอกว้างกว่า 1440 เนื้อหาอยู่กลาง */
@@ -455,7 +455,7 @@ h1, h2, p { margin: 0; }
   /* footer: จัดกลาง หลบลายตารางหมากรุกที่มุมล่าง */
   .deco-checker-left,
   .deco-checker-right { width: 110px; }
-  .deco-star { right: 40px; width: 60px; }
+  .deco-star { right: 70px; bottom: 14px; width: 60px; }
   .footer-inner { padding: 36px var(--gutter) 130px; }
   .footer-top { flex-direction: column; text-align: center; }
   .socials { justify-content: center; }
@@ -540,7 +540,7 @@ h1, h2, p { margin: 0; }
 
   .deco-checker-left,
   .deco-checker-right { width: 80px; }
-  .deco-star { right: 24px; width: 44px; }
+  .deco-star { right: 44px; bottom: 10px; width: 44px; }
   .footer-inner { padding-bottom: 100px; }
   .footer-nav { font-size: 18px; }
   .footer-thanks { font-size: 26px; }
