@@ -238,7 +238,7 @@ h1, h2, p { margin: 0; }
   pointer-events: none;
 }
 /* 💡 ตำแหน่งคิดจากต้นแบบ 1440px (top นับจากขอบบนของ .decos = 100px เหนือส่วนล่าง) */
-.deco-halftone-2      { top: 80px;  bottom: 0;   left: 50%;   width: max(100%, 100vw); height: calc(100% - 80px); max-width: none; transform: translateX(-50%);
+.deco-halftone-2      { top: 100px; bottom: 0;   left: 50%;   width: max(100%, 100vw); height: calc(100% - 100px); max-width: none; transform: translateX(-50%);
                         object-fit: cover; object-position: center bottom; }   /* ลายจุดเต็มจอ ยาวลงไปถึง footer ความเข้มตามไฟล์ SVG */
 .deco-halftone-1      { top: 30px;  left: 0;     width: 912px; }
 .deco-circle-pink     { top: 100px; left: -82px; width: 224px; }
