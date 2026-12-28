@@ -243,7 +243,7 @@ h1, h2, p { margin: 0; }
 .deco-circle-pink     { top: 100px; left: -82px; width: 224px; }
 .deco-stripes-left    { top: -10px; left: -110px; width: 200px; }   /* ลายทางวงกลม ขอบบนมุดใต้ขอบซิกแซกของ Hero */
 .deco-triangle-right  { top: 155px; right: 0;    width: 223px; }
-.deco-stripes-right   { top: 257px; right: -40px; width: 149px; }   /* เยื้องออกจากกล่อง Tools */
+.deco-stripes-right   { top: 257px; right: -80px; width: 149px; }   /* เยื้องออกจากกล่อง Tools */
 .deco-triangle-mid    { top: 411px; left: 740px; width: 223px; }
 .deco-circle-wine     { top: 444px; right: -22px; width: 224px; }
 .deco-triangle-title  { top: 625px; left: 5px;   width: 169px; }
