@@ -238,8 +238,7 @@ h1, h2, p { margin: 0; }
   pointer-events: none;
 }
 /* 💡 ตำแหน่งคิดจากต้นแบบ 1440px (top นับจากขอบบนของ .decos = 100px เหนือส่วนล่าง) */
-.deco-halftone-2      { top: 100px; bottom: 0;   left: 50%;   width: max(100%, 100vw); height: calc(100% - 100px); max-width: none; transform: translateX(-50%);
-                        object-fit: cover; object-position: center bottom; }   /* ลายจุดเต็มจอ ยาวลงไปถึง footer ความเข้มตามไฟล์ SVG */
+.deco-halftone-2      { bottom: 0;  left: 50%;   width: max(100%, 100vw); max-width: none; transform: translateX(-50%); }   /* ลายจุดใหญ่ ขอบล่างชิด footer เต็มความกว้างจอ */
 .deco-halftone-1      { top: 30px;  left: 0;     width: 912px; }
 .deco-circle-pink     { top: 100px; left: -82px; width: 224px; }
 .deco-stripes-left    { top: -10px; left: -110px; width: 200px; }   /* ลายทางวงกลม ขอบบนมุดใต้ขอบซิกแซกของ Hero */
@@ -331,6 +330,7 @@ h1, h2, p { margin: 0; }
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 42px;
   margin-top: 52px;
+  margin-inline: calc(-1 * max(0px, var(--gutter) - 27px));   /* 💡 กว้างกว่าเนื้อหาส่วนอื่น ห่างขอบกรอบ 1440 แค่ 27px ตาม mockup */
 }
 .cards:empty { display: none; }
 
@@ -375,7 +375,7 @@ h1, h2, p { margin: 0; }
 }
 .card-media-wrap { position: relative; }
 
-.card-title { margin-top: 32px; font-size: 21px; font-weight: 700; }
+.card-title { margin-top: 30px; font-size: 21px; font-weight: 500; }
 .card-meta { margin-top: 10px; font-size: 18px; color: var(--plum); }
 .card-link { margin-top: 4px; align-self: flex-end; font-size: 18px; color: var(--plum); }
 
@@ -536,7 +536,7 @@ h1, h2, p { margin: 0; }
   .deco-stripes-left { width: 120px; left: -70px; top: 40px; }
   .deco-triangle-right { width: 120px; }
   /* 💡 ลายจุดขนาดเท่าไฟล์จริง ไม่ขยายตามความสูงจอ (จุดเลยไม่ใหญ่เกิน) */
-  .deco-halftone-2 { object-fit: none; }
+  .deco-halftone-2 { width: 1448px; }   /* มือถือ: ขนาดเท่าไฟล์จริง จุดไม่เล็ก/ใหญ่เกิน */
   .deco-stripes-right,
   .deco-circle-wine,
   .deco-triangle-title { display: none; }
