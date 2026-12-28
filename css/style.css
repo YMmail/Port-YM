@@ -183,7 +183,8 @@ h1, h2, p { margin: 0; }
   margin-top: 12px;
 }
 .hero-text { padding-left: 20px; }
-.hero-title { font-size: 84px; letter-spacing: -0.01em; }
+.hero-title { margin-left: -8px; }
+.hero-title img { width: 470px; height: auto; }   /* หัวข้อเป็นรูป SVG (432 × 275) */
 .hero-lead {
   margin: 44px 0 40px 28px;
   font-size: 21px;
@@ -438,7 +439,7 @@ h1, h2, p { margin: 0; }
 /* 9.2 จอคอมเล็ก / iPad แนวนอน (≤ 1279px) */
 @media (max-width: 1279px) {
   :root { --gutter: 40px; }
-  .hero-title { font-size: 68px; --title-stroke: 22px; --title-drop: 12px; }
+  .hero-title img { width: 400px; }
   .hero-card { width: 46%; height: auto; aspect-ratio: 600 / 392; margin-right: 0; }
   .lang-btn { margin-right: 0; }
   .featured-title { font-size: 64px; --title-stroke: 22px; --title-drop: 12px; margin-left: 0; }
@@ -496,7 +497,8 @@ h1, h2, p { margin: 0; }
   .nav-pill { padding: 4px; box-shadow: 5px 5px 0 var(--wine-line); }
   .nav-link { padding: 0 12px; font-size: 16px; }
 
-  .hero-title { font-size: 46px; --title-stroke: 14px; --title-drop: 7px; }
+  .hero-title { margin-left: -4px; }
+  .hero-title img { width: 290px; }
   .hero-lead { margin: 28px 0 28px 4px; font-size: 17px; }
   .hero-text .btn-pill { margin-left: 4px; }
   .btn-pill { height: 56px; padding: 0 24px; font-size: 18px; }
