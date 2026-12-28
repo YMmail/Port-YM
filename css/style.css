@@ -17,6 +17,7 @@
   --cream: #FFF8FA;       /* พื้นปุ่มขาว + ตัวหนังสือบนป้าย */
   --white: #FFFFFF;
   --hero-shadow: rgba(90, 28, 54, 0.4); /* แถบซิกแซกใต้ hero */
+  --page-bg: url('/design/svg/background/hero-background.svg'); /* ภาพพื้นหลังหน้า Home */
 
   /* ขนาด */
   --gutter: 80px;               /* 🚨 ระยะขอบซ้าย-ขวา ใช้ค่าเดียวกันทุกส่วน */
@@ -45,6 +46,16 @@ body {
 a { color: inherit; }
 img { display: block; max-width: 100%; }
 h1, h2, p { margin: 0; }
+
+/* พื้นหลังทั้งหน้า: ภาพ BG ตรึงกับจอ (ใช้ชั้น fixed เพื่อให้ทำงานบน iPhone / iPad ด้วย) */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: var(--bg) var(--page-bg) center / cover no-repeat;
+  pointer-events: none;
+}
 :focus-visible { outline: 3px solid var(--pink-hot); outline-offset: 4px; }
 
 .container {
@@ -124,9 +135,10 @@ h1, h2, p { margin: 0; }
   background: var(--hero-shadow);
 }
 
-/* พื้นชมพู + ลายทางเฉียงสีขาว */
+/* พื้น hero = ภาพ BG เดียวกับพื้นหน้าเว็บ (ตรึงกับจอ ให้ต่อเนื่องกับส่วนล่าง)
+   💡 มือถือบางรุ่นไม่รองรับ fixed จะแสดงภาพเต็มกรอบ hero แทน */
 .hero-bg {
-  background: var(--pink-hero) url('/design/svg/deco/deco-stripes-large.svg') top center / 100% auto no-repeat;
+  background: var(--pink-hero) var(--page-bg) center / cover no-repeat fixed;
 }
 
 .hero-inner { height: 100%; padding-top: 50px; }
