@@ -1,6 +1,8 @@
 // ===== JAVASCRIPT =====
-// Toriyami Portfolio — หน้า Home
-// ดึงงาน Featured จาก /api/works และลิงก์ติดต่อจาก /api/settings แล้ววาดลงหน้า
+// Toriyami Portfolio — ใช้ร่วมกันทุกหน้า (Home / Works / About)
+// ดึงงานจาก /api/works (Home = เฉพาะ Featured, Works = ทั้งหมด + ตัวกรอง)
+// ลิงก์ติดต่อจาก /api/settings และปุ่มสลับภาษา TH / EN
+// 💡 ส่วนไหนไม่มีในหน้านั้น (เช่น About ไม่มีการ์ดงาน) จะข้ามไปเอง
 
 // --- 1. ตั้งค่า ---
 const CONFIG = {
@@ -23,14 +25,19 @@ const TEXT_TH = {
   aboutText: 'ฉันเป็นนักศึกษามหาวิทยาลัยชั้นปี 3 สาขาวิทยาการคอมพิวเตอร์ประยุกต์ – มัลติมีเดีย มหาวิทยาลัยเทคโนโลยีพระจอมเกล้าธนบุรี ถนัดปั้นโมเดล 3D ตัวละครและพร็อพสำหรับเกม จุดแข็งคือการเรนเดอร์และการจัดองค์ประกอบภาพ และดีไซน์คาแรคเตอร์',
   copyright: 'ผลงานทั้งหมดในเว็บนี้เป็นของฉันเอง ห้ามนำไปใช้โดยไม่ได้รับอนุญาต',
   loadError: 'โหลดผลงานไม่สำเร็จ ลองใหม่อีกครั้งภายหลัง',
+  noWorks: 'ยังไม่มีผลงานในหมวดนี้',   // 🚨 ร่าง รอเจ้าของเกลาคำ
 };
 const TEXT_EN = {
   loadError: 'Could not load works. Please try again later.',
+  noWorks: 'No works in this category yet.',
 };
 
 // --- 2. DOM refs ---
-const featuredGrid = document.getElementById('featuredGrid');
+const featuredGrid = document.getElementById('featuredGrid');     // Home
 const featuredStatus = document.getElementById('featuredStatus');
+const worksGrid = document.getElementById('worksGrid');           // Works
+const worksStatus = document.getElementById('worksStatus');
+const filterButtons = document.querySelectorAll('.filter-btn');
 const lineLink = document.getElementById('lineLink');
 const emailLink = document.getElementById('emailLink');
 const instagramLink = document.getElementById('instagramLink');
@@ -39,8 +46,9 @@ const i18nElements = document.querySelectorAll('[data-i18n]');
 
 // --- 2.1 สถานะ ---
 let currentLang = getStartLang();
-let featuredWorks = [];        // เก็บงานไว้วาดการ์ดใหม่ตอนสลับภาษา
-let featuredFailed = false;    // โหลดงานไม่สำเร็จ → ต้องเปลี่ยนภาษาข้อความ error ด้วย
+let shownWorks = [];           // งานที่โหลดมาแล้ว เก็บไว้วาดการ์ดใหม่ตอนสลับภาษา / เปลี่ยนตัวกรอง
+let worksFailed = false;       // โหลดงานไม่สำเร็จ → ต้องเปลี่ยนภาษาข้อความ error ด้วย
+let currentFilter = 'all';     // หมวดที่เลือกในหน้า Works
 // จำข้อความอังกฤษเดิม (รวม <br>) ไว้ใช้ตอนสลับกลับ
 const originalNodes = new Map(
   [...i18nElements].map((element) => [element, [...element.childNodes].map((node) => node.cloneNode(true))])
@@ -116,40 +124,65 @@ function createCardMedia(work) {
   return placeholder;
 }
 
-// --- 4. โหลดงาน Featured ---
-async function loadFeaturedWorks() {
+// --- 4. โหลดงาน ---
+// 4.1 ใช้ร่วมกัน: เลือก grid / ข้อความสถานะของหน้านี้
+const worksTarget = featuredGrid
+  ? { grid: featuredGrid, status: featuredStatus, featuredOnly: true }
+  : worksGrid
+    ? { grid: worksGrid, status: worksStatus, featuredOnly: false }
+    : null;
+
+async function loadWorks() {
+  if (!worksTarget) return;   // หน้านี้ไม่มีการ์ดงาน
   try {
     const response = await fetch(CONFIG.worksApi);
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const works = await response.json();
 
-    const featured = works.filter((work) => work.featured).slice(0, CONFIG.featuredLimit);
+    shownWorks = worksTarget.featuredOnly
+      ? works.filter((work) => work.featured).slice(0, CONFIG.featuredLimit)
+      : works;
 
-    if (featured.length === 0) {
+    if (shownWorks.length === 0) {
       showPlaceholderCards();   // 💡 ยังไม่มีงาน → โชว์การ์ดตัวอย่างตามดีไซน์ไว้ดู layout
       return;
     }
-
-    featuredWorks = featured;
-    featuredGrid.replaceChildren(...featured.map(createWorkCard));
-    featuredStatus.textContent = '';
+    renderWorks();
   } catch (error) {
-    console.error('loadFeaturedWorks:', error);
+    console.error('loadWorks:', error);
     // 💡 เปิดในเครื่อง (ไม่มี /api) → โชว์การ์ดตัวอย่างแทน / บนเว็บจริงยังแจ้ง error ตามเดิม
     if (isLocalPreview()) {
       showPlaceholderCards();
       return;
     }
-    featuredFailed = true;
-    featuredStatus.textContent = getText('loadError');
+    worksFailed = true;
+    worksTarget.status.textContent = getText('loadError');
   }
 }
 
-// 4.1 การ์ดตัวอย่าง 3 ใบตาม home-design.webp (Name Work 1–3)
+// 4.2 วาดการ์ด (หน้า Works กรองตามหมวดที่เลือก)
+function renderWorks() {
+  const categories = currentFilter.split(',');
+  const visible = currentFilter === 'all'
+    ? shownWorks
+    : shownWorks.filter((work) => categories.includes(work.category));
+
+  worksTarget.grid.replaceChildren(...visible.map(createWorkCard));
+  worksTarget.status.textContent = visible.length === 0 ? getText('noWorks') : '';
+}
+
+// 4.3 ปุ่มกรองหมวด (หน้า Works)
+function selectFilter(button) {
+  currentFilter = button.dataset.filter;
+  filterButtons.forEach((item) => item.setAttribute('aria-pressed', String(item === button)));
+  if (shownWorks.length > 0) renderWorks();
+}
+
+// 4.4 การ์ดตัวอย่าง 3 ใบตาม home-design.webp (Name Work 1–3)
 function showPlaceholderCards() {
   const cards = [1, 2, 3].map((number) => createPlaceholderCard(number));
-  featuredGrid.replaceChildren(...cards);
-  featuredStatus.textContent = '';
+  worksTarget.grid.replaceChildren(...cards);
+  worksTarget.status.textContent = '';
 }
 
 function createPlaceholderCard(number) {
@@ -249,8 +282,8 @@ function applyLanguage() {
   });
 
   // 6.2 การ์ดงาน + ข้อความ error
-  if (featuredWorks.length > 0) featuredGrid.replaceChildren(...featuredWorks.map(createWorkCard));
-  if (featuredFailed) featuredStatus.textContent = getText('loadError');
+  if (shownWorks.length > 0) renderWorks();
+  if (worksFailed) worksTarget.status.textContent = getText('loadError');
 }
 
 function toggleLanguage() {
@@ -265,6 +298,7 @@ function toggleLanguage() {
 
 // --- 7. เริ่มทำงาน ---
 langButton.addEventListener('click', toggleLanguage);
+filterButtons.forEach((button) => button.addEventListener('click', () => selectFilter(button)));
 applyLanguage();
-loadFeaturedWorks();
+loadWorks();
 loadContactLinks();

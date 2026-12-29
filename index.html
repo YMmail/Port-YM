@@ -28,13 +28,11 @@
 
       <div class="nav-pill sticker">
         <a href="/" class="nav-link" aria-current="page">Home</a>
-        <!-- 💡 Works / About ยังชี้ไปที่ section ในหน้านี้ จะเปลี่ยนเป็นหน้าจริงทีหลัง -->
-        <a href="#featured" class="nav-link">Works</a>
-        <a href="#about" class="nav-link">About</a>
-        <a href="#footer" class="nav-link">Contact</a>
+        <a href="/works" class="nav-link">Works</a>
+        <a href="/about" class="nav-link">About</a>
+        <a href="#footer" class="nav-link">Contact</a>   <!-- 💡 Contact = เลื่อนลงไป footer -->
       </div>
 
-      <!-- 💡 ปุ่ม TH/EN ยังไม่ทำงาน (Phase 4) -->
       <button type="button" class="lang-btn sticker" id="langButton">TH / EN</button>
     </nav>
 
@@ -43,7 +41,7 @@
         <!-- หัวข้อเป็นรูป SVG จากดีไซน์ ข้อความจริงอยู่ใน alt ให้โปรแกรมอ่านหน้าจอ / Google อ่าน -->
         <h1 class="hero-title"><img src="/design/svg/hero-title.svg" alt="3D Artist · Graphic Designer" width="432" height="275"></h1>
         <p class="hero-lead">3D character and prop artist<br>with a background in graphic design.</p>
-        <a href="#featured" class="btn-pill">View All Works <span class="arrow" aria-hidden="true">→</span></a>
+        <a href="/works" class="btn-pill">View All Works <span class="arrow" aria-hidden="true">→</span></a>
       </div>
 
       <!-- 🚨 ภาพ render / วิดีโอที่ดีที่สุด: ยังไม่มีไฟล์ ใช้ช่องมีป้ายแทน -->
@@ -75,8 +73,7 @@
       <h2 class="tab-label">About Me</h2>
       <div class="card-box about-box">
         <p class="about-text" data-i18n="aboutText">I am a third-year Applied Computer Science – Multimedia student at KMUTT, <br>specialising in 3D character and prop modelling for games. <br>My strengths are rendering and composition, <br>and I enjoy bringing stylised characters to life in 3D.</p>
-        <!-- 💡 หน้า About จริงจะมาใน Phase 4 -->
-        <a href="#about" class="btn-pill">More About Me <span class="arrow" aria-hidden="true">→</span></a>
+        <a href="/about" class="btn-pill">More About Me <span class="arrow" aria-hidden="true">→</span></a>
       </div>
     </div>
 
@@ -131,9 +128,9 @@
       <nav class="footer-nav" aria-label="Footer">
         <a href="/">Home</a>
         <span aria-hidden="true">·</span>
-        <a href="#featured">Works</a>
+        <a href="/works">Works</a>
         <span aria-hidden="true">·</span>
-        <a href="#about">About Me</a>
+        <a href="/about">About Me</a>
       </nav>
 
       <p class="footer-thanks">Thanks for visiting!</p>

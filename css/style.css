@@ -559,3 +559,100 @@ h1, h2, p { margin: 0; }
   .footer-nav { font-size: 18px; }
   .footer-thanks { font-size: 26px; }
 }
+
+/* --- 10. หน้าอื่น (Works / About) --- */
+/* 💡 ยังไม่มีดีไซน์สรุป — โครงใช้สไตล์เดียวกับ Home */
+
+/* 10.1 หัวบนแบบเตี้ย: เมนู + ชื่อหน้า ใช้พื้นและขอบซิกแซกเดียวกับ Home */
+.hero--page { min-height: 0; }
+.hero--page .hero-inner { padding-bottom: 150px; }
+.page-title {
+  margin: 40px 0 0 20px;
+  font-size: 75px;
+}
+.lower--page { padding-top: 70px; padding-bottom: 260px; }   /* เว้นล่างให้ลายจุดเหนือ footer */
+
+/* 10.2 Works: ปุ่มกรองหมวด */
+.filters { display: flex; flex-wrap: wrap; gap: 16px; }
+.filter-btn {
+  min-height: 52px;
+  padding: 0 24px;
+  color: var(--wine);
+  font-family: var(--font);
+  font-size: 19px;
+  font-weight: 700;
+  box-shadow: 5px 5px 0 var(--wine-line);
+  cursor: pointer;
+}
+.filter-btn:hover { color: var(--pink-hot); }
+.filter-btn[aria-pressed="true"] { background: var(--wine); color: var(--white); box-shadow: var(--shadow-btn); }
+.works .cards { margin-top: 48px; }
+
+/* 10.3 About: หัวข้อย่อย + กล่องข้อมูล */
+.info-section { margin-top: 90px; }
+.section-label {
+  display: inline-flex;
+  align-items: center;
+  height: 64px;
+  padding: 0 28px;
+  border-radius: 14px;
+  background: var(--wine);
+  color: var(--cream);
+  box-shadow: 5px 5px 0 var(--pink-hot);
+  font-size: 32px;
+  font-weight: 900;
+  transform: rotate(-3deg);
+}
+.info-grid {
+  list-style: none;
+  margin: 32px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 28px;
+}
+.info-box {
+  padding: 26px 26px 28px;
+  background: var(--white);
+  border: var(--border) solid var(--wine-line);
+  border-radius: 31px;
+  box-shadow: var(--shadow-box);
+}
+.info-box h3 { margin: 0; font-size: 22px; font-weight: 700; line-height: 1.3; }
+.info-box p { margin-top: 8px; font-size: 18px; color: var(--plum); }
+.info-box--wide { margin-top: 32px; max-width: 840px; }
+
+.contact-cta {
+  margin-top: 90px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 28px;
+}
+.contact-cta-text { font-size: 36px; font-weight: 700; }
+
+@media (max-width: 1279px) {
+  .page-title { font-size: 64px; --title-stroke: 22px; --title-drop: 12px; margin-left: 0; }
+  .info-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 900px) {
+  .hero--page .hero-inner { padding-bottom: 130px; }
+}
+
+@media (max-width: 767px) {
+  .page-title { margin-top: 28px; font-size: 44px; --title-stroke: 14px; --title-drop: 7px; }
+  .hero--page .hero-inner { padding-bottom: 110px; }
+  .lower--page { padding-top: 48px; padding-bottom: 200px; }
+  .filters { gap: 10px; }
+  .filter-btn { min-height: var(--tap); padding: 0 16px; font-size: 16px; box-shadow: 4px 4px 0 var(--wine-line); }
+  .works .cards { margin-top: 32px; }
+  .info-section { margin-top: 64px; }
+  .section-label { height: 52px; padding: 0 20px; font-size: 26px; }
+  .info-grid { grid-template-columns: 1fr; gap: 20px; }
+  .info-box { padding: 20px; border-radius: 24px; }
+  .info-box h3 { font-size: 19px; }
+  .info-box p { font-size: 16px; }
+  .contact-cta { margin-top: 64px; gap: 20px; }
+  .contact-cta-text { font-size: 26px; }
+}

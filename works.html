@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>All Works — Toriyami</title>
+  <meta name="description" content="All works by Toriyami (Mail): 3D characters, props, graphic design and game assets.">
+
+  <!-- ฟอนต์: Zen Maru Gothic (อังกฤษ, ตัวกลมแทน Arial Rounded ในต้นแบบ) + K2D (ไทย) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=K2D:wght@400;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="/css/style.css">
+  <script src="/js/main.js" defer></script>
+</head>
+<body>
+
+<!-- ===== 1. หัวบนแบบเตี้ย (เมนู + ชื่อหน้า) ใช้พื้นลายทาง + ขอบซิกแซกเดียวกับ Home ===== -->
+<header class="hero hero--page">
+  <div class="hero-bg" aria-hidden="true"></div>
+
+  <div class="container hero-inner">
+    <nav class="nav" aria-label="Main">
+      <a href="/" class="logo" aria-label="Toriyami, home">
+        <img src="/design/svg/logo.svg" alt="Toriyami" width="198" height="126">
+      </a>
+
+      <div class="nav-pill sticker">
+        <a href="/" class="nav-link">Home</a>
+        <a href="/works" class="nav-link" aria-current="page">Works</a>
+        <a href="/about" class="nav-link">About</a>
+        <a href="#footer" class="nav-link">Contact</a>   <!-- 💡 Contact = เลื่อนลงไป footer -->
+      </div>
+
+      <button type="button" class="lang-btn sticker" id="langButton">TH / EN</button>
+    </nav>
+
+    <h1 class="sticker-title page-title">All Works</h1>
+  </div>
+</header>
+
+<main class="lower lower--page">
+  <div class="decos" aria-hidden="true">
+    <div class="deco deco-dots-3"></div>   <!-- ลายจุดเหนือ footer เหมือน Home -->
+  </div>
+
+  <!-- ===== 2. ตัวกรองหมวด + การ์ดงานทั้งหมด (ดึงจาก /api/works) ===== -->
+  <!-- ⚠️ ยังไม่มีดีไซน์ — โครงใช้สไตล์เดียวกับ Home -->
+  <section class="container works" aria-label="All works">
+    <div class="filters" role="group" aria-label="Filter by category">
+      <button type="button" class="filter-btn sticker" data-filter="all" aria-pressed="true">All</button>
+      <button type="button" class="filter-btn sticker" data-filter="3d-character" aria-pressed="false">3D Character</button>
+      <button type="button" class="filter-btn sticker" data-filter="props" aria-pressed="false">Props</button>
+      <button type="button" class="filter-btn sticker" data-filter="graphic,game" aria-pressed="false">Graphic · Game</button>
+    </div>
+
+    <p class="status-text" id="worksStatus" role="status">Loading works…</p>
+    <div class="cards" id="worksGrid"></div>
+  </section>
+</main>
+
+<!-- ===== FOOTER (เหมือนหน้า Home) ===== -->
+<footer class="footer" id="footer">
+  <img class="deco deco-checker-left" src="/design/svg/deco/deco-checker.svg" alt="" aria-hidden="true">
+  <img class="deco deco-checker-right" src="/design/svg/deco/deco-checker.svg" alt="" aria-hidden="true">
+  <img class="deco deco-star" src="/design/svg/deco/deco-star.svg" alt="" aria-hidden="true">
+
+  <div class="container footer-inner">
+    <div class="footer-top">
+      <div class="footer-contact">
+        <h2 class="footer-heading">Contact</h2>
+        <!-- ลิงก์ติดต่อ: ใส่ href จาก /api/settings (ยังไม่มีค่า = ไอคอนแสดงแต่กดไม่ได้) -->
+        <div class="socials">
+          <a id="lineLink" class="social" aria-label="LINE" target="_blank" rel="noopener">
+            <img src="/design/svg/icons/line.svg" alt="" width="44" height="44">
+          </a>
+          <a id="emailLink" class="social" aria-label="Email">
+            <img src="/design/svg/icons/email.svg" alt="" width="44" height="44">
+          </a>
+          <a id="instagramLink" class="social" aria-label="Instagram" target="_blank" rel="noopener">
+            <img src="/design/svg/icons/instagram.svg" alt="" width="44" height="44">
+          </a>
+        </div>
+      </div>
+
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="/">Home</a>
+        <span aria-hidden="true">·</span>
+        <a href="/works">Works</a>
+        <span aria-hidden="true">·</span>
+        <a href="/about">About Me</a>
+      </nav>
+
+      <p class="footer-thanks">Thanks for visiting!</p>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 Toriyami_YM</span>
+      <span data-i18n="copyright">All artwork on this site is my own. Please do not use without permission.</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
