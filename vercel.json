@@ -5,7 +5,7 @@
   "rewrites": [
     {
       "source": "/work/:slug",
-      "destination": "/work.html"
+      "destination": "/work"
     }
   ]
 }
