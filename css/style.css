@@ -667,10 +667,9 @@ h1, h2, p { margin: 0; }
 /* ลายตกแต่งหน้า About (ตำแหน่งในกรอบ 1440 นับจากขอบบน .decos) */
 .about-deco-stripes      { top: -20px; left: -100px; width: 200px; }
 .about-deco-circle-pink  { top: 120px; left: -80px; width: 180px; }
-.about-deco-triangle     { top: 180px; right: 0; width: 200px; }
-.about-deco-stripes-small{ top: 300px; right: -100px; width: 149px; }
+.about-deco-triangle     { top: 680px; right: 0; width: 200px; }   /* ย้ายลงมาแทนที่วงกลมไวน์ (ข้างกล่อง 04) */
+.about-deco-stripes-small{ top: 800px; right: -100px; width: 149px; }
 .about-deco-dots         { top: 560px; right: -300px; width: 912px; max-width: none; }
-.about-deco-circle-wine  { top: 700px; right: -40px; width: 220px; }
 .about-deco-triangle-2   { top: 1000px; left: 10px; width: 160px; }
 
 @media (max-width: 1279px) {
@@ -699,7 +698,6 @@ h1, h2, p { margin: 0; }
   .contact-cta-text { font-size: 26px; }
   .about-deco-triangle,
   .about-deco-stripes-small,
-  .about-deco-circle-wine,
   .about-deco-triangle-2 { display: none; }
   .about-deco-stripes { width: 120px; left: -70px; }
   .about-deco-circle-pink { width: 120px; left: -60px; }
