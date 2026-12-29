@@ -655,23 +655,14 @@ h1, h2, p { margin: 0; }
 }
 .info-box--pink { position: relative; background: var(--pink-card); border-left-width: 14px; }
 
-.contact-cta-wrap { margin-top: 100px; }
 .contact-cta {
-  position: relative;
+  margin-top: 90px;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
   gap: 28px;
-  padding: 44px 56px;
-  background: var(--wine);
-  color: var(--white);
-  border-radius: 50px;
-  box-shadow: 12px 12px 0 var(--pink-hot);
 }
-.contact-cta-text { font-size: 40px; font-weight: 900; }
-.contact-cta-star { top: -40px; right: 36%; width: 80px; }
-.btn-pill--light { background: var(--cream); color: var(--wine); }
+.contact-cta-text { font-size: 36px; font-weight: 700; }
 
 /* ลายตกแต่งหน้า About (ตำแหน่งในกรอบ 1440 นับจากขอบบน .decos) */
 .about-deco-stripes      { top: -20px; left: -100px; width: 200px; }
@@ -704,10 +695,8 @@ h1, h2, p { margin: 0; }
   .info-box { padding: 20px; border-radius: 24px; }
   .info-box h3 { font-size: 19px; }
   .info-box p { font-size: 16px; }
-  .contact-cta-wrap { margin-top: 72px; }
-  .contact-cta { gap: 20px; padding: 32px 24px; border-radius: 30px; box-shadow: 8px 8px 0 var(--pink-hot); }
-  .contact-cta-text { font-size: 28px; }
-  .contact-cta-star { top: -28px; right: 20px; width: 56px; }
+  .contact-cta { margin-top: 64px; gap: 20px; }
+  .contact-cta-text { font-size: 26px; }
   .about-deco-triangle,
   .about-deco-stripes-small,
   .about-deco-circle-wine,
