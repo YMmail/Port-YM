@@ -314,7 +314,7 @@ h1, h2, p { margin: 0; }
   padding: 0;
   display: grid;
   grid-template-columns: repeat(6, 1fr);
-  row-gap: 14px;
+  row-gap: 24px;            /* 💡 ระยะห่างระหว่างแถวโปรแกรม ให้ไม่เบียด */
 }
 .tool {
   grid-column: span 2;
@@ -331,7 +331,8 @@ h1, h2, p { margin: 0; }
 
 /* --- 7. Featured works --- */
 .featured { margin-top: 52px; }
-.featured-title { font-size: 75px; margin-left: -26px; }
+.featured-title { margin-left: -13px; line-height: 0; }
+.featured-title img { width: 628px; height: auto; }   /* หัวข้อเป็นรูป SVG แปลงเป็นเส้นแล้ว (628 × 120) */
 
 .status-text { margin-top: 40px; font-size: 18px; color: var(--plum); }
 .status-text:empty { display: none; }
@@ -460,7 +461,8 @@ h1, h2, p { margin: 0; }
   .hero-title img { width: 400px; }
   .hero-card { width: 46%; height: auto; aspect-ratio: 600 / 392; margin-right: 0; }
   .lang-btn { margin-right: 0; }
-  .featured-title { font-size: 64px; --title-stroke: 22px; --title-drop: 12px; margin-left: 0; }
+  .featured-title { margin-left: 0; }
+  .featured-title img { width: 540px; }
   .cards { gap: 32px; }
   .deco-triangle-mid { display: none; }
 
@@ -536,7 +538,7 @@ h1, h2, p { margin: 0; }
   .tools { grid-template-columns: repeat(3, 1fr); row-gap: 18px; column-gap: 8px; }
 
   .featured { margin-top: 64px; }
-  .featured-title { font-size: 44px; --title-stroke: 14px; --title-drop: 7px; }
+  .featured-title img { width: 340px; }
   .cards { grid-template-columns: 1fr; gap: 28px; margin-top: 32px; }
   .card { padding: 18px 16px 16px; border-radius: 24px; }
   .card-title { margin-top: 20px; font-size: 19px; }
