@@ -14,6 +14,18 @@ const CONFIG = {
     'graphic': 'Graphic',
     'game': 'Game Asset',
   },
+  langStorageKey: 'lang',      // ชื่อที่ใช้จำภาษาที่เลือกไว้ในเครื่องผู้ชม
+};
+
+// 💡 คำแปลภาษาไทย (หัวข้อ ปุ่ม เมนู ป้ายหมวด คงเป็นอังกฤษทุกภาษา)
+// key ตรงกับ data-i18n ใน index.html / ภาษาอังกฤษใช้ข้อความเดิมในหน้า
+const TEXT_TH = {
+  aboutText: 'ฉันเป็นนักศึกษามหาวิทยาลัยชั้นปี 3 สาขาวิทยาการคอมพิวเตอร์ประยุกต์ – มัลติมีเดีย มหาวิทยาลัยเทคโนโลยีพระจอมเกล้าธนบุรี ถนัดปั้นโมเดล 3D ตัวละครและพร็อพสำหรับเกม จุดแข็งคือการเรนเดอร์และการจัดองค์ประกอบภาพ และดีไซน์คาแรคเตอร์',
+  copyright: 'ผลงานทั้งหมดในเว็บนี้เป็นของฉันเอง ห้ามนำไปใช้โดยไม่ได้รับอนุญาต',
+  loadError: 'โหลดผลงานไม่สำเร็จ ลองใหม่อีกครั้งภายหลัง',
+};
+const TEXT_EN = {
+  loadError: 'Could not load works. Please try again later.',
 };
 
 // --- 2. DOM refs ---
@@ -22,6 +34,17 @@ const featuredStatus = document.getElementById('featuredStatus');
 const lineLink = document.getElementById('lineLink');
 const emailLink = document.getElementById('emailLink');
 const instagramLink = document.getElementById('instagramLink');
+const langButton = document.getElementById('langButton');
+const i18nElements = document.querySelectorAll('[data-i18n]');
+
+// --- 2.1 สถานะ ---
+let currentLang = getStartLang();
+let featuredWorks = [];        // เก็บงานไว้วาดการ์ดใหม่ตอนสลับภาษา
+let featuredFailed = false;    // โหลดงานไม่สำเร็จ → ต้องเปลี่ยนภาษาข้อความ error ด้วย
+// จำข้อความอังกฤษเดิม (รวม <br>) ไว้ใช้ตอนสลับกลับ
+const originalNodes = new Map(
+  [...i18nElements].map((element) => [element, [...element.childNodes].map((node) => node.cloneNode(true))])
+);
 
 // --- 3. สร้างการ์ดงาน 1 ใบ ---
 // 💡 ใช้ textContent ทั้งหมด ไม่ใช้ innerHTML กับข้อมูลจากฐานข้อมูล
@@ -44,7 +67,7 @@ function createWorkCard(work) {
   // 3.2 ชื่องาน / หมวด · ปี / ลิงก์
   const title = document.createElement('span');
   title.className = 'card-title';
-  title.textContent = work.title_en || '[TITLE]';
+  title.textContent = getWorkTitle(work);
 
   const meta = document.createElement('span');
   meta.className = 'card-meta';
@@ -80,7 +103,7 @@ function createCardMedia(work) {
     const img = document.createElement('img');
     img.className = 'card-media';
     img.src = work.cover_url;
-    img.alt = work.title_en || '';
+    img.alt = getWorkTitle(work, '');
     img.loading = 'lazy';
     img.width = 386;   // กันหน้ากระตุกตอนภาพโหลด (สัดส่วนตามต้นแบบ 386 × 327)
     img.height = 327;
@@ -107,6 +130,7 @@ async function loadFeaturedWorks() {
       return;
     }
 
+    featuredWorks = featured;
     featuredGrid.replaceChildren(...featured.map(createWorkCard));
     featuredStatus.textContent = '';
   } catch (error) {
@@ -116,7 +140,8 @@ async function loadFeaturedWorks() {
       showPlaceholderCards();
       return;
     }
-    featuredStatus.textContent = 'Could not load works. Please try again later.';
+    featuredFailed = true;
+    featuredStatus.textContent = getText('loadError');
   }
 }
 
@@ -187,6 +212,59 @@ function toSafeUrl(value) {
   }
 }
 
-// --- 6. เริ่มทำงาน ---
+// --- 6. สลับภาษา TH / EN ---
+// ภาษาเริ่มต้น: ที่เคยเลือกไว้ > ภาษาของเครื่อง (ไทย = TH) > อังกฤษ
+function getStartLang() {
+  try {
+    const saved = localStorage.getItem(CONFIG.langStorageKey);
+    if (saved === 'th' || saved === 'en') return saved;
+  } catch {
+    // 💡 บางเบราว์เซอร์ปิด localStorage ไว้ ใช้ภาษาเครื่องแทน
+  }
+  return (navigator.language || '').toLowerCase().startsWith('th') ? 'th' : 'en';
+}
+
+function getText(key) {
+  return (currentLang === 'th' ? TEXT_TH[key] : TEXT_EN[key]) || '';
+}
+
+// ชื่องาน: ภาษาไทยใช้ title_th ถ้ามี ไม่มีก็ใช้อังกฤษ
+function getWorkTitle(work, fallback = '[TITLE]') {
+  if (currentLang === 'th' && work.title_th) return work.title_th;
+  return work.title_en || fallback;
+}
+
+function applyLanguage() {
+  document.documentElement.lang = currentLang === 'th' ? 'th' : 'en-GB';
+  langButton.setAttribute('aria-label', currentLang === 'th' ? 'Switch to English' : 'เปลี่ยนเป็นภาษาไทย');
+
+  // 6.1 ข้อความในหน้า
+  i18nElements.forEach((element) => {
+    const key = element.dataset.i18n;
+    if (currentLang === 'th' && TEXT_TH[key]) {
+      element.textContent = TEXT_TH[key];
+    } else {
+      element.replaceChildren(...originalNodes.get(element).map((node) => node.cloneNode(true)));
+    }
+  });
+
+  // 6.2 การ์ดงาน + ข้อความ error
+  if (featuredWorks.length > 0) featuredGrid.replaceChildren(...featuredWorks.map(createWorkCard));
+  if (featuredFailed) featuredStatus.textContent = getText('loadError');
+}
+
+function toggleLanguage() {
+  currentLang = currentLang === 'th' ? 'en' : 'th';
+  try {
+    localStorage.setItem(CONFIG.langStorageKey, currentLang);
+  } catch {
+    // จำไม่ได้ก็ไม่เป็นไร สลับได้ปกติ
+  }
+  applyLanguage();
+}
+
+// --- 7. เริ่มทำงาน ---
+langButton.addEventListener('click', toggleLanguage);
+applyLanguage();
 loadFeaturedWorks();
 loadContactLinks();
