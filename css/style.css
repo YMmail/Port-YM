@@ -665,6 +665,8 @@ h1, h2, p { margin: 0; }
 .contact-cta-text { font-size: 36px; font-weight: 700; }
 
 /* ลายตกแต่งหน้า About (ตำแหน่งในกรอบ 1440 นับจากขอบบน .decos) */
+/* 💡 ลายจุดวงกลมใช้ตำแหน่ง/ขนาดเดียวกับหย่อม 1 หน้า Home (คลาสแยก ไม่แตะ .deco-dots-1 ที่ล็อกไว้) */
+.about-deco-dots-1       { top: -221px; left: -240px; width: 806px; max-width: none; }
 .about-deco-stripes      { top: -20px; left: -100px; width: 200px; }
 .about-deco-circle-pink  { top: 120px; left: -80px; width: 180px; }
 .about-deco-triangle     { top: 680px; right: 0; width: 200px; }   /* ย้ายลงมาแทนที่วงกลมไวน์ (ข้างกล่อง 04) */
@@ -699,6 +701,7 @@ h1, h2, p { margin: 0; }
   .about-deco-triangle,
   .about-deco-stripes-small,
   .about-deco-triangle-2 { display: none; }
+  .about-deco-dots-1 { width: 480px; top: -120px; left: -200px; }
   .about-deco-stripes { width: 120px; left: -70px; }
   .about-deco-circle-pink { width: 120px; left: -60px; }
 }
