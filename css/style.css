@@ -386,6 +386,18 @@ h1, h2, p { margin: 0; }
   font-weight: 700;
 }
 .card-media-wrap { position: relative; }
+/* ป้ายหมวดย่อย (3D Character / Props / Game Asset / Graphic) มุมซ้ายบนของรูป */
+.card-tag {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--wine);
+  color: var(--white);
+  font-size: 12px;
+  font-weight: 700;
+}
 
 .card-title { margin-top: 30px; font-size: 21px; font-weight: 500; }
 .card-meta { margin-top: 10px; font-size: 18px; color: var(--plum); }

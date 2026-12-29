@@ -61,10 +61,17 @@ function createWorkCard(work) {
   card.className = 'card';
   card.href = `/work/${encodeURIComponent(work.slug)}`; // 💡 หน้า Project detail จะมาใน Phase 2
 
-  // 3.1 ภาพ + ป้าย 360° (เฉพาะงานที่มีวิดีโอ turntable)
+  // 3.1 ภาพ + ป้ายหมวดย่อย (มุมซ้ายบน) + ป้าย 360° (เฉพาะงานที่มีวิดีโอ turntable)
   const mediaWrap = document.createElement('div');
   mediaWrap.className = 'card-media-wrap';
   mediaWrap.appendChild(createCardMedia(work));
+  const category = CONFIG.categoryLabels[work.category] || work.category || '';
+  if (category) {
+    const tag = document.createElement('span');
+    tag.className = 'card-tag';
+    tag.textContent = category;
+    mediaWrap.appendChild(tag);
+  }
   if (work.turntable_url) {
     const badge = document.createElement('span');
     badge.className = 'badge-360';
@@ -79,7 +86,6 @@ function createWorkCard(work) {
 
   const meta = document.createElement('span');
   meta.className = 'card-meta';
-  const category = CONFIG.categoryLabels[work.category] || work.category || '';
   meta.textContent = `${category} · ${work.year || '[YEAR]'}`;
 
   const link = document.createElement('span');
