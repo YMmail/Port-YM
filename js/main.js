@@ -26,10 +26,12 @@ const TEXT_TH = {
   copyright: 'ผลงานทั้งหมดในเว็บนี้เป็นของฉันเอง ห้ามนำไปใช้โดยไม่ได้รับอนุญาต',
   loadError: 'โหลดผลงานไม่สำเร็จ ลองใหม่อีกครั้งภายหลัง',
   noWorks: 'ยังไม่มีผลงานในหมวดนี้',   // 🚨 ร่าง รอเจ้าของเกลาคำ
+  workNotFound: 'ไม่พบผลงานนี้',          // 🚨 ร่าง รอเจ้าของเกลาคำ
 };
 const TEXT_EN = {
   loadError: 'Could not load works. Please try again later.',
   noWorks: 'No works in this category yet.',
+  workNotFound: 'Work not found.',
 };
 
 // --- 2. DOM refs ---
@@ -290,6 +292,9 @@ function applyLanguage() {
   // 6.2 การ์ดงาน + ข้อความ error
   if (shownWorks.length > 0) renderWorks();
   if (worksFailed) worksTarget.status.textContent = getText('loadError');
+
+  // 6.3 แจ้งหน้าอื่น (เช่น work.js) ให้เปลี่ยนภาษาตาม
+  document.dispatchEvent(new CustomEvent('langchange'));
 }
 
 function toggleLanguage() {

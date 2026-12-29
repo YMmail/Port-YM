@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Work — Toriyami</title>
+  <meta name="description" content="A project by Toriyami (Mail): 3D model, wireframe and renders.">
+
+  <!-- ฟอนต์: Zen Maru Gothic (อังกฤษ, ตัวกลมแทน Arial Rounded ในต้นแบบ) + K2D (ไทย) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=K2D:wght@400;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="/css/style.css">
+  <script src="/js/main.js" defer></script>
+  <script src="/js/work.js" defer></script>   <!-- หน้ารายละเอียดงาน (ใช้ฟังก์ชันจาก main.js) -->
+</head>
+<body>
+
+<!-- ===== 1. หัวบนแบบเตี้ย: เมนู + ชื่องาน (เติมจาก /api/works?slug=) ===== -->
+<!-- ⚠️ ยังไม่มีดีไซน์ — โครงใช้สไตล์เดียวกับ Home -->
+<header class="hero hero--page">
+  <div class="hero-bg" aria-hidden="true"></div>
+
+  <div class="container hero-inner">
+    <nav class="nav" aria-label="Main">
+      <a href="/" class="logo" aria-label="Toriyami, home">
+        <img src="/design/svg/logo.svg" alt="Toriyami" width="198" height="126">
+      </a>
+
+      <div class="nav-pill sticker">
+        <a href="/" class="nav-link">Home</a>
+        <a href="/works" class="nav-link" aria-current="page">Works</a>
+        <a href="/about" class="nav-link">About</a>
+        <a href="#footer" class="nav-link">Contact</a>   <!-- 💡 Contact = เลื่อนลงไป footer -->
+      </div>
+
+      <button type="button" class="lang-btn sticker" id="langButton">TH / EN</button>
+    </nav>
+
+    <a href="/works" class="back-link">← All Works</a>
+    <h1 class="sticker-title page-title" id="workTitle">Loading…</h1>
+    <p class="work-meta" id="workMeta"></p>
+  </div>
+</header>
+
+<main class="lower lower--page">
+  <div class="decos" aria-hidden="true">
+    <div class="deco deco-dots-3"></div>
+  </div>
+
+  <div class="container work">
+    <p class="status-text" id="workStatus" role="status"></p>
+
+    <div id="workContent" hidden>
+      <!-- ===== 2. โมเดล 3D (model-viewer โหลดเฉพาะงานที่มีไฟล์ GLB) + รายละเอียด ===== -->
+      <section class="work-top" aria-label="3D model and details">
+        <div class="viewer-box" id="viewerBox"></div>
+
+        <div class="work-info">
+          <p class="work-desc" id="workDesc"></p>
+          <h2 class="info-heading">Tools</h2>
+          <ul class="tool-tags" id="workTools"></ul>
+        </div>
+      </section>
+
+      <!-- ===== 3. เทียบ wireframe ⇄ render (เลื่อนแถบ) ===== -->
+      <section class="info-section" aria-labelledby="compareTitle">
+        <h2 class="section-label" id="compareTitle">Wireframe ⇄ Render</h2>
+        <div class="compare-box" id="compareBox"></div>
+      </section>
+
+      <!-- ===== 4. แกลเลอรี (กดดูภาพใหญ่ใน lightbox) ===== -->
+      <section class="info-section" aria-labelledby="galleryTitle">
+        <h2 class="section-label" id="galleryTitle">Gallery</h2>
+        <ul class="gallery" id="gallery"></ul>
+      </section>
+
+      <!-- ===== 5. งานก่อนหน้า / ถัดไป ===== -->
+      <nav class="work-pager" aria-label="More works">
+        <a class="btn-pill pager-btn" id="prevWork" hidden><span class="arrow" aria-hidden="true">←</span> <span class="pager-label"></span></a>
+        <a class="btn-pill pager-btn" id="nextWork" hidden><span class="pager-label"></span> <span class="arrow" aria-hidden="true">→</span></a>
+      </nav>
+    </div>
+  </div>
+</main>
+
+<!-- ===== 6. Lightbox (dialog กด Esc ปิดได้เอง / ลูกศรซ้ายขวาเปลี่ยนภาพ) ===== -->
+<dialog class="lightbox" id="lightbox" aria-label="Image viewer">
+  <button type="button" class="lightbox-btn lightbox-close" id="lightboxClose" aria-label="Close">×</button>
+  <button type="button" class="lightbox-btn lightbox-prev" id="lightboxPrev" aria-label="Previous image">←</button>
+  <img class="lightbox-img" id="lightboxImg" alt="">
+  <button type="button" class="lightbox-btn lightbox-next" id="lightboxNext" aria-label="Next image">→</button>
+</dialog>
+
+<!-- ===== FOOTER (เหมือนหน้า Home) ===== -->
+<footer class="footer" id="footer">
+  <img class="deco deco-checker-left" src="/design/svg/deco/deco-checker.svg" alt="" aria-hidden="true">
+  <img class="deco deco-checker-right" src="/design/svg/deco/deco-checker.svg" alt="" aria-hidden="true">
+  <img class="deco deco-star" src="/design/svg/deco/deco-star.svg" alt="" aria-hidden="true">
+
+  <div class="container footer-inner">
+    <div class="footer-top">
+      <div class="footer-contact">
+        <h2 class="footer-heading">Contact</h2>
+        <!-- ลิงก์ติดต่อ: ใส่ href จาก /api/settings (ยังไม่มีค่า = ไอคอนแสดงแต่กดไม่ได้) -->
+        <div class="socials">
+          <a id="lineLink" class="social" aria-label="LINE" target="_blank" rel="noopener">
+            <img src="/design/svg/icons/line.svg" alt="" width="44" height="44">
+          </a>
+          <a id="emailLink" class="social" aria-label="Email">
+            <img src="/design/svg/icons/email.svg" alt="" width="44" height="44">
+          </a>
+          <a id="instagramLink" class="social" aria-label="Instagram" target="_blank" rel="noopener">
+            <img src="/design/svg/icons/instagram.svg" alt="" width="44" height="44">
+          </a>
+        </div>
+      </div>
+
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="/">Home</a>
+        <span aria-hidden="true">·</span>
+        <a href="/works">Works</a>
+        <span aria-hidden="true">·</span>
+        <a href="/about">About Me</a>
+      </nav>
+
+      <p class="footer-thanks">Thanks for visiting!</p>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 Toriyami_YM</span>
+      <span data-i18n="copyright">All artwork on this site is my own. Please do not use without permission.</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

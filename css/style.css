@@ -668,3 +668,230 @@ h1, h2, p { margin: 0; }
   .contact-cta { margin-top: 64px; gap: 20px; }
   .contact-cta-text { font-size: 26px; }
 }
+
+/* --- 11. หน้ารายละเอียดงาน /work/[slug] --- */
+/* 💡 ยังไม่มีดีไซน์สรุป — โครงใช้สไตล์เดียวกับ Home */
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+  margin: 28px 0 0 20px;
+  font-size: 19px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.back-link:hover { color: var(--pink-hot); }
+.hero--page .back-link + .page-title { margin-top: 8px; }
+.work-meta { margin: 28px 0 0 28px; font-size: 19px; color: var(--plum); }
+.work-meta:empty { display: none; }
+
+/* 11.1 โมเดล 3D + รายละเอียด */
+.work-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: 48px;
+  align-items: start;
+}
+.viewer-box {
+  padding: 18px;
+  background: var(--white);
+  border: var(--border) solid var(--wine-line);
+  border-radius: 40px;
+  box-shadow: var(--shadow-box);
+}
+.viewer {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  height: auto;
+  border-radius: 26px;
+  background: var(--pink-card);
+  object-fit: cover;
+  --poster-color: var(--pink-card);
+}
+.work-info { padding-top: 8px; }
+.work-desc { font-size: 19px; line-height: 1.7; white-space: pre-line; }
+.info-heading { margin-top: 32px; font-size: 22px; font-weight: 700; }
+.tool-tags {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.tool-tag {
+  padding: 6px 16px;
+  border-radius: 999px;
+  background: var(--cream);
+  border: 2px solid var(--wine-line);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+/* ช่องมีป้าย (ยังไม่มีไฟล์จริง) */
+.placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--plum);
+  background: var(--pink-card);
+}
+
+/* 11.2 เทียบ wireframe ⇄ render */
+.compare-box { margin-top: 32px; max-width: 1000px; }
+.compare {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  border: var(--border) solid var(--wine-line);
+  border-radius: 31px;
+  box-shadow: var(--shadow-box);
+  background: var(--pink-card);
+}
+.compare-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.compare-img.placeholder { justify-content: flex-end; padding-right: 15%; }
+.compare-top { clip-path: inset(0 calc(100% - var(--pos)) 0 0); background: var(--cream); }
+.compare-top.placeholder { justify-content: flex-start; padding: 0 0 0 15%; }
+.compare-handle {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--pos);
+  width: 4px;
+  margin-left: -2px;
+  background: var(--wine);
+  pointer-events: none;
+}
+.compare-handle::after {
+  content: '⇄';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: var(--wine);
+  color: var(--white);
+  font-size: 22px;
+}
+/* แถบเลื่อนโปร่งใสทับทั้งภาพ ลากตรงไหนก็ได้ + ใช้คีย์บอร์ดได้ */
+.compare-slider {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+}
+.compare:has(.compare-slider:focus-visible) { outline: 3px solid var(--pink-hot); outline-offset: 4px; }
+
+/* 11.3 แกลเลอรี */
+.gallery {
+  list-style: none;
+  margin: 32px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+}
+.gallery-btn {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+}
+.gallery-thumb {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border: var(--border) solid var(--wine-line);
+  border-radius: 24px;
+  box-shadow: 6px 6px 0 var(--wine-line);
+}
+.gallery-btn:hover .gallery-thumb { transform: translate(2px, 2px); box-shadow: 4px 4px 0 var(--wine-line); }
+
+/* 11.4 งานก่อนหน้า / ถัดไป */
+.work-pager {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  margin-top: 90px;
+}
+.pager-btn[hidden] { display: none; }
+#nextWork { margin-left: auto; }
+
+/* 11.5 Lightbox */
+.lightbox {
+  width: 100vw;
+  max-width: none;
+  height: 100vh;
+  max-height: none;
+  margin: 0;
+  padding: 24px 80px;
+  border: 0;
+  background: rgba(40, 10, 24, 0.92);
+}
+.lightbox[open] { display: flex; align-items: center; justify-content: center; }
+.lightbox::backdrop { background: transparent; }
+.lightbox-img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 12px; }
+.lightbox-btn {
+  position: absolute;
+  width: 52px;
+  height: 52px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--cream);
+  color: var(--wine);
+  font-family: var(--font);
+  font-size: 26px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.lightbox-btn[hidden] { display: none; }
+.lightbox-close { top: 20px; right: 20px; }
+.lightbox-prev { left: 16px; top: 50%; transform: translateY(-50%); }
+.lightbox-next { right: 16px; top: 50%; transform: translateY(-50%); }
+
+@media (max-width: 1279px) {
+  .back-link { margin-left: 0; }
+  .work-meta { margin-left: 4px; }
+}
+
+@media (max-width: 900px) {
+  .work-top { grid-template-columns: 1fr; gap: 32px; }
+  .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+}
+
+@media (max-width: 767px) {
+  .back-link { margin-top: 16px; font-size: 16px; }
+  .work-meta { margin-top: 12px; font-size: 16px; }
+  .viewer-box { padding: 10px; border-radius: 26px; }
+  .viewer { border-radius: 18px; }
+  .work-desc { font-size: 17px; }
+  .compare-box { margin-top: 24px; }
+  .compare { border-radius: 22px; }
+  .compare-handle::after { width: 40px; height: 40px; font-size: 18px; }
+  .gallery { grid-template-columns: 1fr; margin-top: 24px; }
+  .work-pager { flex-direction: column; margin-top: 64px; }
+  .pager-btn { justify-content: center; }
+  #nextWork { margin-left: 0; }
+  .lightbox { padding: 72px 12px; }
+  .lightbox-prev, .lightbox-next { top: auto; bottom: 12px; transform: none; }
+}
